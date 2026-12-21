@@ -323,9 +323,20 @@ export function pageView(): void {
   try { host = w.document?.referrer ? new URL(w.document.referrer).hostname : ""; } catch { host = ""; }
   const navigation = w.performance?.getEntriesByType?.("navigation")?.[0] as { type?: string } | undefined;
   const first = !(w.__shipsitePageViews > 0);
+  // The first page_view of a browser session is the entrance, on a hard landing
+  // on any path too. A sessionStorage flag only: no identity, no input.
+  let sessionFirst = first;
+  try {
+    sessionFirst = w.sessionStorage.getItem("shipsite:entrance") !== "1";
+    if (sessionFirst && navigation?.type !== "reload" && navigation?.type !== "back_forward") w.sessionStorage.setItem("shipsite:entrance", "1");
+  } catch { sessionFirst = first; }
+  if (first) w.addEventListener?.("shipsite:login-start", () => {
+    if (mayReport()) track("login_start", {}, { kit: true });
+  });
   w.__shipsitePageViews = (w.__shipsitePageViews || 0) + 1;
-  if (first && host !== w.location.hostname && navigation?.type !== "reload" && navigation?.type !== "back_forward") {
-    props.entrance = true;
+  const entering = (sessionFirst || first) && navigation?.type !== "reload" && navigation?.type !== "back_forward";
+  if (entering) props.entrance = true;
+  if (first && host !== w.location.hostname && entering) {
     if (host) props.referrer = host;
     const query = new URLSearchParams(w.location.search);
     for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
