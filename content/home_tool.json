@@ -42,23 +42,15 @@
     {
       "id": "limits",
       "title": "What to know before you rely on it",
-      "body": "The free plan gives you 120 checks a month, 500 cues per file and one platform at a time, counted per browser with no account.",
+      "body": "The check is free with no account. Each run checks one platform, and the margins are the platforms' published guidance turned into pixels.",
       "items": [
         {
-          "title": "Bigger files, all platforms",
-          "body": "Paid plans raise those limits and show all four platforms at once. The numbers are on the [pricing](/pricing/) page."
+          "title": "One platform at a time",
+          "body": "Pick TikTok, Reels, Shorts or Spotlight and the file is checked against that app's covered areas. Change the platform and the same file is checked again, with no second upload."
         },
         {
           "title": "Margins are estimates",
           "body": "TikTok publishes safe-zone guidance and template files instead of fixed pixels, and says the zone shifts with caption length ([TikTok Creator Academy](https://www.tiktok.com/creators/creator-portal/en-us/getting-started/video-basics/safe-zones/), [TikTok Ads Help Center](https://ads.tiktok.com/help/article/video-ads-specifications)). [Meta's Reels ad specs](https://www.facebook.com/business/ads-guide/update/video/instagram-reels) give percentages, which are converted to pixels here."
-        },
-        {
-          "title": "One caption position",
-          "body": "Captions placed above or below the standard box are not tested, so a quick look at one real frame is still worth it."
-        },
-        {
-          "title": "A result that looks wrong",
-          "body": "Write to us through the [contact](/contact/) page with the cue text and the fix you expected."
         }
       ]
     },

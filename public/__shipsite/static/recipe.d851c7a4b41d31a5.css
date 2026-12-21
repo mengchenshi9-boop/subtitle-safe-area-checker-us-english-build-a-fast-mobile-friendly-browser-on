@@ -1,0 +1,19 @@
+:root{--background:#0F6B4F;--surface:#157A5B;--text:#FFFFFF;--accent:#FFD23F;--secondary:#E6F6EE;--on-accent:#10241D}
+html{background:var(--background)}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--text);line-height:1.6}
+h1,h2,h3{font-family:'Anta','Hanken Grotesk',sans-serif;font-weight:400;letter-spacing:0}
+a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:#FFE58A}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ss-tool{background:var(--surface);border-radius:22px}
+.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;font-weight:700;transition:transform .15s ease,background .15s ease}
+.ss-primary:hover{background:#FFE063}
+.ss-primary:active{transform:translateY(2px);background:#F2C22A}
+.ss-primary[aria-disabled="true"]{background:var(--accent);color:var(--on-accent);opacity:.45;cursor:not-allowed}
+.ss-drop{border:2px dashed rgba(255,255,255,.65);border-radius:14px;background:rgba(255,255,255,.06);transition:border-color .15s ease,background .15s ease}
+.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent);background:rgba(255,210,63,.12)}
+select{appearance:none;background-repeat:no-repeat}
+input[type=range]{accent-color:var(--accent)}
+[data-state=result] .ss-tool-output{animation:arrive .4s cubic-bezier(.3,0,.2,1)}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -12,6 +12,21 @@
   ],
   "sections": [
     {
+      "id": "window",
+      "title": "The 14-day window",
+      "body": "Monthly and yearly Pro and Studio plans are refundable within 14 days of the first purchase or of a renewal charge. After 14 days there is no refund, but you can cancel at any time and keep the plan until the end of the period you paid for.",
+      "items": [
+        {
+          "title": "Within 14 days",
+          "body": "Ask through the [contact form](/contact/). Once the payment is matched, the full amount goes back to the same card you paid with."
+        },
+        {
+          "title": "After 14 days",
+          "body": "The charge stands. Cancel from the plan page and the plan stays active until the period ends; nothing is charged after that."
+        }
+      ]
+    },
+    {
       "id": "what-to-include",
       "title": "What to include",
       "body": "A request can only be matched to a payment if it names it. Put these four things in your message so it can be acted on the first time.",
@@ -60,11 +75,11 @@
       "items": [
         {
           "title": "What it does",
-          "body": "It draws each cue from your file on a [1080 x 1920 phone frame](/) with the Reels safe zone marked and lists every cue that falls out of bounds, with how far to move it."
+          "body": "It draws each cue from your file on a [1080 x 1920 phone frame](/) with your platform's covered areas marked and lists every cue that is covered, with how far to move it."
         },
         {
           "title": "When a plan is involved",
-          "body": "If you paid for an export such as a PNG overlay and did not receive it, that is a refund request: use the form and say which export was missing."
+          "body": "If a result looked wrong and you stopped relying on the checker, tell us within the window; see [what each paid plan includes](/pricing/)."
         }
       ]
     },

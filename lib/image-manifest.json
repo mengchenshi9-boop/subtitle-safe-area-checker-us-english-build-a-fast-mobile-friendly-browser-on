@@ -1,1 +1,18 @@
-{}
+{
+  "/images/how-the-check-works.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/how-the-check-works.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/how-the-check-works.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

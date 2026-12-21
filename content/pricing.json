@@ -86,7 +86,7 @@
           {
             "cells": [
               "Checks a month",
-              "120",
+              "Unlimited",
               "1,000",
               "5,000"
             ],
@@ -97,7 +97,7 @@
           {
             "cells": [
               "Cues per file",
-              "500",
+              "Unlimited",
               "2,000",
               "5,000"
             ],

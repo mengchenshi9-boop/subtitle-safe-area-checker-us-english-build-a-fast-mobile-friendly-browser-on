@@ -1,47 +1,25 @@
 {
-  "title": "Cookies | Subtitle Safe Area Checker",
-  "description": "Which cookies Subtitle Safe Area Checker uses: only the ones sign-in and hosted checkout need. No advertising or tracking cookies, and no consent banner.",
-  "h1": "Subtitle Safe Area Checker cookies",
-  "heroText": "This site sets very few cookies: only the ones sign-in and the hosted checkout need. There are no advertising or tracking cookies.",
+  "title": "Cookie Policy — Subtitle Safe Area Checker",
+  "description": "Cookie Policy for Subtitle Safe Area Checker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Subtitle Safe Area Checker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "categories",
-      "title": "Cookie categories",
-      "body": "One category only, and only when you use the feature that needs it.",
-      "items": [
-        {
-          "title": "Essential",
-          "body": "Sign-in and the payment provider's checkout use small cookies to keep you signed in or to complete a payment. They do not follow you to other sites."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "consent",
-      "title": "Consent and withdrawal",
-      "body": "No consent banner is shown because nothing non-essential is set. To withdraw, clear this site's cookies in your browser; the checker on the [home page](/) then runs as a new free visitor. The data behind an account is described in the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Subtitle Safe Area Checker",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Cookies",
-            "item": "https://site.example/cookies/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-21"
   }
 }

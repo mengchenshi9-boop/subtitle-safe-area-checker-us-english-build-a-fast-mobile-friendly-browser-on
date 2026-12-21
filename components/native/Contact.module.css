@@ -1,0 +1,5 @@
+.form { display: grid; gap: var(--space-3, 12px); max-width: 640px; }
+.label { font-weight: 600; margin-top: var(--space-2, 8px); }
+.control { width: 100%; padding: 12px 14px; border-radius: var(--radius-control, 10px); border: 1.5px solid var(--line-strong, #9aa3ad); background: var(--surface); color: var(--text); font: inherit; min-height: 48px; }
+.control:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.retention { color: var(--text-muted); font-size: 15px; margin-top: var(--space-2, 8px); }

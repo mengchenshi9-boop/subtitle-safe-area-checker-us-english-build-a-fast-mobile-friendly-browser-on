@@ -21,6 +21,9 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+import { handleApi } from "./backend/site-api.mjs";
+import { scheduled } from "./backend/scheduled.mjs";
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -202,6 +205,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // The site's own /api routes (sign-in, payments, contact, events) answer
+    // as JSON and never reach the static asset store.
+    const api = await handleApi(request, env);
+    if (api) {
+      api.headers.set("X-Content-Type-Options", "nosniff");
+      return api;
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -246,4 +256,5 @@ export default {
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
+  scheduled,
 };
