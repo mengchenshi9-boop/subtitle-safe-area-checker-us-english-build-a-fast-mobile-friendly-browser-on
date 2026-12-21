@@ -10,7 +10,7 @@ export type NavLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: NavLink[] };
 type RawLink = { label?: string; href: string };
 type RawGroup = { title?: string; links?: RawLink[] };
-export type SiteChromeConfig = { nav?: RawLink[] | null; footerGroups?: RawGroup[] | null; brandName?: string | null; brandLogo?: string | null; footerNote?: string | null; language?: string | null; publicSalesAllowed?: boolean };
+export type SiteChromeConfig = SiteConfig;
 const linksOf = (list?: RawLink[] | null, fallback = ""): NavLink[] => (list ?? []).filter((l) => l && l.href).map((l) => ({ label: l.label ?? fallback, href: l.href }));
 const groupsOf = (groups?: RawGroup[] | null): FooterGroup[] => (groups ?? []).filter((g) => g && g.links?.length).map((g) => ({ title: g.title ?? "", links: linksOf(g.links) }));
 
@@ -27,10 +27,11 @@ function navLinks(links: NavLink[], pathname: string) {
   ));
 }
 
-export function SiteHeader(p: { config: SiteConfig; currentPath?: string } | SiteChromeConfig) {
-  const raw = ("config" in p ? p.config : p) as SiteChromeConfig;
-  const { brandName, brandLogo } = raw; const language = raw.language ?? "en";
-  const nav = linksOf(raw.nav);
+export function SiteHeader({ config }: { config: SiteConfig; currentPath?: string }) {
+  const brandName = config.brandName;
+  const brandLogo = config.brandLogo;
+  const language = config.language ?? "en";
+  const nav = linksOf(config.nav);
   const t = uiStringsFor(language);
   const brandNode = <Brand name={brandName} logo={brandLogo ? <img className="brand-logo" src={brandLogo} alt="" width={28} height={28} /> : <Logo />} />;
   const pathname = usePathname().replace(/\/$/, "") + "/";
@@ -43,11 +44,9 @@ export function SiteHeader(p: { config: SiteConfig; currentPath?: string } | Sit
   );
 }
 
-export function SiteFooter(p: { config: SiteConfig } | SiteChromeConfig) {
-  const raw = ("config" in p ? p.config : p) as SiteChromeConfig;
-  const footerNote = raw.footerNote ?? ""; const language = raw.language ?? "en";
-  const footerGroups = groupsOf(raw.footerGroups);
-  const t = uiStringsFor(language);
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const footerNote = config.footerNote ?? ""; const language = config.language ?? "en";
+  const footerGroups = groupsOf(config.footerGroups);
   const smallNode = <>{footerNote}</>;
   return (
     <Footer smallprint={smallNode}>
@@ -66,16 +65,13 @@ export function SkipLink({ language = "en" }: { language?: string }) {
   return <a className="ss-skip" href="#main">{t.skipToContent}</a>;
 }
 
-export function PageShell({ config, children }: { config: SiteChromeConfig & { language?: string }; children: ReactNode }) {
-  const common = { ...config, language: config.language ?? "en" };
+export function PageShell({ config, children }: { config: SiteConfig; children: ReactNode }) {
   return (
     <div className="ss-shell">
-      <SkipLink language={common.language} />
-      <SiteHeader {...common} />
+      <SkipLink language={config.language ?? "en"} />
+      <SiteHeader config={config} />
       <main id="main">{children}</main>
-      <SiteFooter {...common} />
+      <SiteFooter config={config} />
     </div>
   );
 }
-
-export function SiteFooterConfig(p: { config: SiteChromeConfig }) { return SiteFooter(p.config); }
