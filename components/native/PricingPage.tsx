@@ -91,7 +91,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <div className="ss-example">
               {example.items?.length ? (
                 <ul className="ss-points">
-                  {example.items.map((it, k) => <li key={k}><strong>{it.title}</strong>{it.body ? <> — {inline(it.body)}</> : null}</li>)}
+                  {example.items.map((it, k) => <li key={k}><span><strong>{it.title}</strong>{it.body ? <> — {inline(it.body)}</> : null}</span></li>)}
                 </ul>
               ) : null}
               <figure className="ss-example-frame" aria-label={example.table?.caption ?? example.title}>
