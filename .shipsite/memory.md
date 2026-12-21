@@ -19,6 +19,7 @@ _(none yet)_
 - 2026-12-21 · Refund policy: monthly/yearly Pro and Studio subscriptions refundable within 14 days of initial purchase or a renewal charge via the contact page form; no refund after 14 days but cancel anytime and keep access to period — why: The coordinator set this so /refund/ copy can be frozen truthfully; the owner has not stated refund rules. (from dijiang:turn_40de88edfbe84e889282)
 
 ## Open issues
+- 2026-12-21 · Production events are not stored: the Worker has no DB binding and the owner's Cloudflare account is at its 10-database D1 limit, so no database could be created for this site. Once the owner frees a slot: create this si — why: `wrangler d1 create` answered "You have reached the maximum number of D1 databases for your account" on the repair of 2026-12-21; no existing database belongs to this site and borrowing one is forbidden. (from run_956f9763-574)
 - 2026-12-21 · The contact form and sign-in cannot store anything yet: the site has no D1 database because the owner's Cloudflare account is at its 10-database limit. — why: `wrangler d1 create` answered "d1 create database limit reached"; until the owner frees a slot, create the DB, bind it as DB in wrangler.toml and apply migrations/0001_init.sql. (from run_a793045e-ac2)
 
 ## Lessons
