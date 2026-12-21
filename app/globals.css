@@ -185,7 +185,7 @@ a, summary, button { cursor: pointer; }
 
 /* Tool: the 9:16 frame bench sits on the right, result lands under it */
 .ssac-report { display: grid; gap: 16px; }
-[data-operation="tool-spec"] .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1.4fr) minmax(0, 240px); align-items: stretch; }
+[data-operation="tool-spec"] .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; }
 .ssac-out-wrap { display: grid; grid-template-rows: auto auto; gap: 16px; justify-items: start; }
 @container ss-tool (min-width: 46rem) { .ssac-out-wrap .ssac-frame { max-width: 320px; } }
 .ssac-frame-wrap { display: grid; gap: 12px; justify-items: center; }
@@ -205,13 +205,14 @@ a, summary, button { cursor: pointer; }
 .pricing-toggle-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer; }
 .pricing-toggle-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .pricing-toggle-btn:hover { color: var(--text); background: var(--secondary-soft); }
-.ss-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.ss-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.ss-plan-desc { max-width: 60ch; }
 .ss-plans[data-period="monthly"] [data-period="yearly"], .ss-plans[data-period="yearly"] [data-period="monthly"] { display: none; }
 .ss-plan { padding: 28px; border-radius: var(--radius); background: var(--surface-alt); }
 .ss-plan[data-plan="pro"] { background: var(--secondary-soft); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
 .ss-plan-amount { font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
 .ss-plan-per, .ss-plan-terms { color: var(--text-muted); font-size: 15px; }
-.ss-plan-desc { margin-top: 12px; }
+
 .ss-table { width: 100%; border-collapse: collapse; }
 .ss-table th, .ss-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
 .ss-table thead th { font-weight: 700; }
@@ -241,6 +242,11 @@ a, summary, button { cursor: pointer; }
 .ss-footer-title { font-size: 14px; color: var(--text-muted); font-weight: 600; margin: 0 0 8px; }
 
 /* Result layout: one column tool; frame beside the summary, report full width. */
+.ss-tool .ssac-result { container-type: inline-size; }
+@container (max-width: 320px) {
+  .ss-tool .ssac-out-wrap, .ss-tool .ssac-result .ssac-out-wrap { grid-template-columns: minmax(0, 1fr); }
+  .ss-tool .ssac-result .ssac-frame, .ss-tool .ssac-result .ssac-out-wrap .ssac-frame { max-width: 230px; }
+}
 .ss-tool .ssac-result { display: grid; gap: 24px; width: 100%; }
 [data-operation="tool-spec"] .ss-tool-body[data-split]:has(.ssac-report) { grid-template-columns: minmax(0, 1fr); }
 .ss-tool .ssac-out-wrap, .ss-tool .ssac-result .ssac-out-wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: center; justify-items: stretch; width: 100%; max-width: none; margin: 0; }
@@ -281,4 +287,15 @@ a, summary, button { cursor: pointer; }
 @media (max-width: 900px) {
   .ss-tool .ssac-out-wrap:not(:has([data-state="result"])) .ssac-frame-wrap { display: none; }
   .ss-tool .ssac-out-wrap:not(:has([data-state="result"])) .ssac-frame { display: none; }
+}
+
+/* Result column, one definition (wins over the overrides above): the frame keeps a
+   fixed basis and the legend or verdict always gets a readable measure, idle and after a result. */
+.ss-tool .ssac-out-wrap { display: flex; flex-wrap: wrap; flex-direction: row; align-items: center; gap: 16px 24px; }
+.ss-tool .ssac-out-wrap .ssac-frame { flex: 0 0 235px; width: 235px; max-width: 235px; }
+.ss-tool .ssac-out { flex: 1 1 16rem; align-self: center; }
+@media (max-width: 900px) {
+  .ss-tool .ssac-out-wrap { flex-direction: column; align-items: stretch; }
+  .ss-tool .ssac-out-wrap .ssac-frame { flex: 0 0 auto; width: min(100%, 170px); max-width: 170px; align-self: center; }
+  .ss-tool .ssac-out { flex: 1 1 auto; width: 100%; }
 }

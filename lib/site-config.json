@@ -6,558 +6,301 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home_tool",
-    "title": "Subtitle Safe Area Checker: Find Covered Captions Free",
-    "description": "Drop in an SRT file and see which captions TikTok, Reels, Shorts or Story will cover, and how many pixels to move each one. Free, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Checker",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "2777e0b064af9558519b8373eba4b9b6961398e807e79f3f5dc14d7c3be6ca58",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:46b4981aeed3d16054ddca0adf7da2a4c4f12708453d069049579dc225096d70",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Safe Zone Checker Pricing: Pro and Studio | Subtitle Safe Area Checker",
-    "description": "Pro and Studio plans for checking captions against TikTok, Reels, Shorts and Story at once, with marked-frame export and batch checks. See prices and limits.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "673bfd26aa6f86546ccd5a9e4eb4db51ffa9231e2fe34bd9946ab98d8eaa0acf",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:fc6c85b582a4ede0d8f4428508a1046eea5fc0d7935c0af20bf0734ed48259fd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Subtitle Safe Area Checker",
-    "description": "Report a caption check that looks wrong, ask for a feature, or ask about a plan or your data. Tell us what you put in and what you expected to see.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c138f3dc3928a0121c7e634a1dd9f77c821d3315c87982e374f90602457e3700",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6e588ab4f83e5f7e75e72310b7c6661a3d796454d697cc5654e0d1b63b007713",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | Subtitle Safe Area Checker",
-    "description": "What Subtitle Safe Area Checker stores: subtitle files stay in your browser, account email is kept for sign-in and receipts, and payment details stay with the payment provider.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "635e9827707c5ee1798588c26641e934d5d765bbba6dc7ef7e6d96a1c37d64d8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:72619418b65e1d56d0885da43ba49643b42ea9659e1dd5931c34dabd73299b9e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service | Subtitle Safe Area Checker",
-    "description": "The terms for using Subtitle Safe Area Checker: acceptable use, no guarantee that captions stay visible, limits on liability, cancelling a plan and no affiliation with the platforms named.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "31e1712bcf15b3cf17555bd7be6b4c18f55e0a62c1bc22f18e578e96aeea18d1",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b5b1cd7d4aeeeb9470b7df2e4dad9dbf8de6787beb6a6e2b7ef6eb5191d426e3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies | Subtitle Safe Area Checker",
-    "description": "Which cookies Subtitle Safe Area Checker uses: only the ones sign-in and hosted checkout need. No advertising or tracking cookies, and no consent banner.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies | Subtitle Safe Area Checker",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2727a94df289784c13a874a916315c8e75b4890bb86222739c76ba4e36602b1e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:94f971a6a8bbe5d2dac55809672a619066356cc51e35edf8259ca127227fe30b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refunds | Subtitle Safe Area Checker",
-    "description": "How to ask Subtitle Safe Area Checker for a refund on a Pro or Studio plan, what to include in your request, and why the free tool never needs one.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds | Subtitle Safe Area Checker",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c9d6e889cb40d653cd0c46b1873f86c517f1dacb462a3a7aca048a7b3c282117",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:cda023fd7eb5b8a8c30467e4656efe01701a3dbf08c518ed4d822f5a2e764a75",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home_tool",
+      "title": "Subtitle Safe Area Checker: Find Covered Captions Free",
+      "description": "Drop in an SRT file and see which captions TikTok, Reels, Shorts or Story will cover, and how many pixels to move each one. Free, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Checker",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "2777e0b064af9558519b8373eba4b9b6961398e807e79f3f5dc14d7c3be6ca58",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:46b4981aeed3d16054ddca0adf7da2a4c4f12708453d069049579dc225096d70",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Safe Zone Checker Pricing: Pro and Studio | Subtitle Safe Area Checker",
+      "description": "Pro and Studio plans for checking captions against TikTok, Reels, Shorts and Story at once, with marked-frame export and batch checks. See prices and limits.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "673bfd26aa6f86546ccd5a9e4eb4db51ffa9231e2fe34bd9946ab98d8eaa0acf",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:fc6c85b582a4ede0d8f4428508a1046eea5fc0d7935c0af20bf0734ed48259fd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Subtitle Safe Area Checker",
+      "description": "Report a caption check that looks wrong, ask for a feature, or ask about a plan or your data. Tell us what you put in and what you expected to see.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c138f3dc3928a0121c7e634a1dd9f77c821d3315c87982e374f90602457e3700",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6e588ab4f83e5f7e75e72310b7c6661a3d796454d697cc5654e0d1b63b007713",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Subtitle Safe Area Checker",
+      "description": "What Subtitle Safe Area Checker stores: subtitle files stay in your browser, account email is kept for sign-in and receipts, and payment details stay with the payment provider.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "635e9827707c5ee1798588c26641e934d5d765bbba6dc7ef7e6d96a1c37d64d8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:72619418b65e1d56d0885da43ba49643b42ea9659e1dd5931c34dabd73299b9e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service | Subtitle Safe Area Checker",
+      "description": "The terms for using Subtitle Safe Area Checker: acceptable use, no guarantee that captions stay visible, limits on liability, cancelling a plan and no affiliation with the platforms named.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "31e1712bcf15b3cf17555bd7be6b4c18f55e0a62c1bc22f18e578e96aeea18d1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b5b1cd7d4aeeeb9470b7df2e4dad9dbf8de6787beb6a6e2b7ef6eb5191d426e3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies | Subtitle Safe Area Checker",
+      "description": "Which cookies Subtitle Safe Area Checker uses: only the ones sign-in and hosted checkout need. No advertising or tracking cookies, and no consent banner.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies | Subtitle Safe Area Checker",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2727a94df289784c13a874a916315c8e75b4890bb86222739c76ba4e36602b1e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:94f971a6a8bbe5d2dac55809672a619066356cc51e35edf8259ca127227fe30b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds | Subtitle Safe Area Checker",
+      "description": "How to ask Subtitle Safe Area Checker for a refund on a Pro or Studio plan, what to include in your request, and why the free tool never needs one.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds | Subtitle Safe Area Checker",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c9d6e889cb40d653cd0c46b1873f86c517f1dacb462a3a7aca048a7b3c282117",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cda023fd7eb5b8a8c30467e4656efe01701a3dbf08c518ed4d822f5a2e764a75",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    }
+  ],
   "nav": [
-  {
-    "label": "Checker",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Checker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0f6b4f",
-  "surface": "#157a5b",
-  "text": "#ffffff",
-  "accent": "#ffd23f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "one large tool card filling the first screen; below it a rea",
-  "navigationModel": "thin header: mark and wordmark left, Checker and Pricing gro",
-  "heroComposition": "one compact headline line centred over the tool; nothing els",
-  "radiusFamily": "tool 22px, cards 16px, controls 12px, phone frame 36px",
-  "buttonGeometry": "48px tall, 22px side padding, 12px radius; one yellow primar",
-  "surfaceTreatment": "two green planes: the ground and one step lighter for the to",
-  "backgroundTexture": "none",
-  "dataDisplay": "the 9:16 frame with yellow blocked zones and the current cue",
-  "iconLanguage": "almost none: the brand mark and two 20px line arrows for Pre",
-  "sectionSequence": [
-    "headline",
-    "tool",
-    "one-line-intro",
-    "how-it-works-limits",
-    "back-to-the-tool",
-    "questions",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the result list arrives with a short rise and fade",
-    "the frame's cue bar slides to the selected cue",
-    "Prev and Next answer with a pressed step of 2px"
-  ],
-  "typeScale": 1.5,
-  "headingWeight": 400,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#0f6b4f",
     "surface": "#157a5b",
     "text": "#ffffff",
     "accent": "#ffd23f",
-    "secondary": "#e6f6ee",
-    "gradient": {
-      "angle": 195,
-      "from": "#2c774d",
-      "to": "#578a4a"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "one large tool card filling the first screen; below it a rea",
+    "navigationModel": "thin header: mark and wordmark left, Checker and Pricing gro",
+    "heroComposition": "one compact headline line centred over the tool; nothing els",
+    "radiusFamily": "tool 22px, cards 16px, controls 12px, phone frame 36px",
+    "buttonGeometry": "48px tall, 22px side padding, 12px radius; one yellow primar",
+    "surfaceTreatment": "two green planes: the ground and one step lighter for the to",
+    "backgroundTexture": "none",
+    "dataDisplay": "the 9:16 frame with yellow blocked zones and the current cue",
+    "iconLanguage": "almost none: the brand mark and two 20px line arrows for Pre",
+    "sectionSequence": [
+      "headline",
+      "tool",
+      "one-line-intro",
+      "how-it-works-limits",
+      "back-to-the-tool",
+      "questions",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the result list arrives with a short rise and fade",
+      "the frame's cue bar slides to the selected cue",
+      "Prev and Next answer with a pressed step of 2px"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0f6b4f",
+      "surface": "#157a5b",
+      "text": "#ffffff",
+      "accent": "#ffd23f",
+      "secondary": "#e6f6ee",
+      "gradient": {
+        "angle": 195,
+        "from": "#2c774d",
+        "to": "#578a4a"
+      },
+      "font": "'Hanken Grotesk', system-ui, sans-serif",
+      "headingFont": "'Anta', 'Hanken Grotesk', sans-serif"
     },
-    "font": "'Hanken Grotesk', system-ui, sans-serif",
-    "headingFont": "'Anta', 'Hanken Grotesk', sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
-    },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your SRT already knows where the captions sit.",
-    "lede": "Drop in an SRT and get every covered caption with the pixels to move it, free and without sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact line naming the tool",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "overlay bench: drop zone and platform on the left, 9:16 fram",
-        "collapse": "stack",
-        "mobilePresentation": "priority",
-        "capability": "srt-safe-area-check"
-      },
-      {
-        "type": "prose",
-        "source": "opening",
-        "emphasis": "normal"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "plain numbered steps, no circles",
-                "source": "how-it-works"
-              },
-              {
-                "type": "media",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "sticky": true,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "note blocks on a tone step, no icon tiles",
-                "source": "limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "one line and one yellow button back to #tool",
-        "source": "start"
-      },
-      {
-        "type": "faq",
-        "variant": "question 17px semibold, answer under, no dividers"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side, Pro on an accent band with th",
-          "source": "plans",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "table",
-          "variant": "grouped rows, Pro column tinted",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "faq"
-        },
-        {
-          "type": "prose",
-          "variant": "one quiet line under the plans",
-          "source": "trust"
-        },
-        {
-          "type": "faq",
-          "variant": "question 17px semibold, answer under, no dividers"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your SRT already knows where the captions sit.",
+      "lede": "Drop in an SRT and get every covered caption with the pixels to move it, free and without sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "opening",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "note blocks, no icon tiles",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "not-covered"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "data"
-        },
-        {
-          "type": "prose",
-          "source": "processors"
-        },
-        {
-          "type": "prose",
-          "source": "retention-rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "use"
-        },
-        {
-          "type": "prose",
-          "source": "warranty"
-        },
-        {
-          "type": "prose",
-          "source": "liability-termination"
-        },
-        {
-          "type": "prose",
-          "source": "independence"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "categories"
-        },
-        {
-          "type": "prose",
-          "source": "consent"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "what-happens-next"
-        },
-        {
-          "type": "prose",
-          "source": "free-tool"
-        },
-        {
-          "type": "prose",
-          "source": "other-questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -627,437 +370,714 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side, Pro on an accent band with th",
+            "source": "plans",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "table",
+            "variant": "grouped rows, Pro column tinted",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "variant": "one quiet line under the plans",
+            "source": "trust"
+          },
+          {
+            "type": "faq",
+            "variant": "question 17px semibold, answer under, no dividers"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "note blocks, no icon tiles",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "not-covered"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "data"
+          },
+          {
+            "type": "prose",
+            "source": "processors"
+          },
+          {
+            "type": "prose",
+            "source": "retention-rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "use"
+          },
+          {
+            "type": "prose",
+            "source": "warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability-termination"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "categories"
+          },
+          {
+            "type": "prose",
+            "source": "consent"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "what-happens-next"
+          },
+          {
+            "type": "prose",
+            "source": "free-tool"
+          },
+          {
+            "type": "prose",
+            "source": "other-questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line naming the tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "overlay bench: drop zone and platform on the left, 9:16 fram",
+            "collapse": "stack",
+            "mobilePresentation": "priority",
+            "capability": "srt-safe-area-check"
+          },
+          {
+            "type": "prose",
+            "source": "opening",
+            "emphasis": "normal"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain numbered steps, no circles",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "media",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "note blocks on a tone step, no icon tiles",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one line and one yellow button back to #tool",
+            "source": "start"
+          },
+          {
+            "type": "faq",
+            "variant": "question 17px semibold, answer under, no dividers"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "srt-safe-area-check",
-    "title": "Subtitle safe area checker",
-    "jtbd": "Reads the visitor's local SRT file in the browser, draws each cue at a preset subtitle position on a 1080x1920 phone frame with the chosen platform's blocked zones, and lists every cue that overlaps, with the direction and pixels to move it",
-    "inputs": [
-      {
-        "id": "ssacf",
-        "kind": "file",
-        "label": "Subtitle file (.srt)",
-        "required": true,
-        "typical": {
-          "kind": "text",
-          "profile": "a 30 s to 5 min video's SRT, 1–500 cues, 2–40 KB",
-          "content": "an SRT subtitle file"
+    {
+      "id": "srt-safe-area-check",
+      "title": "Subtitle safe area checker",
+      "jtbd": "Reads the visitor's local SRT file in the browser, draws each cue at a preset subtitle position on a 1080x1920 phone frame with the chosen platform's blocked zones, and lists every cue that overlaps, with the direction and pixels to move it",
+      "inputs": [
+        {
+          "id": "ssacf",
+          "kind": "file",
+          "label": "Subtitle file (.srt)",
+          "required": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a 30 s to 5 min video's SRT, 1–500 cues, 2–40 KB",
+            "content": "an SRT subtitle file"
+          }
+        },
+        {
+          "id": "ssacp",
+          "kind": "select",
+          "label": "Platform",
+          "required": true,
+          "options": [
+            {
+              "value": "tiktok",
+              "label": "TikTok"
+            },
+            {
+              "value": "reels",
+              "label": "Instagram Reels"
+            },
+            {
+              "value": "shorts",
+              "label": "YouTube Shorts"
+            },
+            {
+              "value": "story",
+              "label": "Story"
+            }
+          ]
+        },
+        {
+          "id": "ssacpos",
+          "kind": "select",
+          "label": "Caption position",
+          "required": true,
+          "options": [
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "top",
+              "label": "Top"
+            }
+          ]
+        },
+        {
+          "id": "ssacfs",
+          "kind": "number",
+          "label": "Caption size (px)",
+          "placeholder": "36",
+          "required": true
         }
+      ],
+      "output": {
+        "label": "Covered cues",
+        "description": "A list, one row per overlapping cue and zone: timecode, cue text, zone, 'move up / down / left N px'; the count of covered cues; buttons Copy list, Download fix text, Download PNG overlay; the frame s"
       },
-      {
-        "id": "ssacp",
-        "kind": "select",
-        "label": "Platform",
-        "required": true,
-        "options": [
-          {
-            "value": "tiktok",
-            "label": "TikTok"
+      "acceptance": [
+        {
+          "id": "tiktok-bottom",
+          "given": {
+            "ssacp": "tiktok",
+            "ssacpos": "bottom",
+            "ssacfs": "36"
           },
-          {
-            "value": "reels",
-            "label": "Instagram Reels"
-          },
-          {
-            "value": "shorts",
-            "label": "YouTube Shorts"
-          },
-          {
-            "value": "story",
-            "label": "Story"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "2 covered"
+            },
+            {
+              "kind": "contains",
+              "value": "00:00:01,000"
+            },
+            {
+              "kind": "contains",
+              "value": "First cue here"
+            },
+            {
+              "kind": "contains",
+              "value": "move left 32 px"
+            }
+          ],
+          "files": {
+            "ssacf": {
+              "name": "sample.srt",
+              "mimeType": "text/plain",
+              "base64": "MQowMDA6MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
+            }
           }
-        ]
-      },
-      {
-        "id": "ssacpos",
-        "kind": "select",
-        "label": "Caption position",
-        "required": true,
-        "options": [
-          {
-            "value": "bottom",
-            "label": "Bottom"
+        },
+        {
+          "id": "reels-bottom",
+          "given": {
+            "ssacp": "reels",
+            "ssacpos": "bottom",
+            "ssacfs": "36"
           },
-          {
-            "value": "center",
-            "label": "Center"
-          },
-          {
-            "value": "top",
-            "label": "Top"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "move up 50 px"
+            },
+            {
+              "kind": "not-contains",
+              "value": "move left"
+            }
+          ],
+          "files": {
+            "ssacf": {
+              "name": "sample.srt",
+              "mimeType": "text/plain",
+              "base64": "MQowMDA6MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
+            }
           }
-        ]
-      },
-      {
-        "id": "ssacfs",
-        "kind": "number",
-        "label": "Caption size (px)",
-        "placeholder": "36",
-        "required": true
-      }
+        },
+        {
+          "id": "shorts-center-clear",
+          "given": {
+            "ssacp": "shorts",
+            "ssacpos": "center",
+            "ssacfs": "36"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0 covered"
+            },
+            {
+              "kind": "contains",
+              "value": "2 cues"
+            }
+          ],
+          "files": {
+            "ssacf": {
+              "name": "sample.srt",
+              "mimeType": "text/plain",
+              "base64": "MQowMDA6MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
+            }
+          }
+        },
+        {
+          "id": "reels-top",
+          "given": {
+            "ssacp": "reels",
+            "ssacpos": "top",
+            "ssacfs": "36"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "move down 47 px"
+            }
+          ],
+          "files": {
+            "ssacf": {
+              "name": "sample.srt",
+              "mimeType": "text/plain",
+              "base64": "MQowMDA2MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
+            }
+          }
+        },
+        {
+          "id": "invalid-file",
+          "given": {
+            "ssacp": "tiktok",
+            "ssacpos": "bottom",
+            "ssacfs": "36"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "That file is not a valid SRT"
+            }
+          ],
+          "files": {
+            "ssacf": {
+              "name": "notes.txt",
+              "mimeType": "text/plain",
+              "base64": "aGVsbG8="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The SRT is read by the visitor's own browser; no bytes leave the device, on any plan."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Reads the visitor's local SRT file in the browser, draws each cue at a preset subtitle position on a 1080x1920 phone frame with the chosen platform's blocked zones, and lists every cue that overlaps, with the direction and pixels to move it."
     ],
-    "output": {
-      "label": "Covered cues",
-      "description": "A list, one row per overlapping cue and zone: timecode, cue text, zone, 'move up / down / left N px'; the count of covered cues; buttons Copy list, Download fix text, Download PNG overlay; the frame s"
-    },
-    "acceptance": [
-      {
-        "id": "tiktok-bottom",
-        "given": {
-          "ssacp": "tiktok",
-          "ssacpos": "bottom",
-          "ssacfs": "36"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "2 covered"
-          },
-          {
-            "kind": "contains",
-            "value": "00:00:01,000"
-          },
-          {
-            "kind": "contains",
-            "value": "First cue here"
-          },
-          {
-            "kind": "contains",
-            "value": "move left 32 px"
-          }
-        ],
-        "files": {
-          "ssacf": {
-            "name": "sample.srt",
-            "mimeType": "text/plain",
-            "base64": "MQowMDA6MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
-          }
-        }
-      },
-      {
-        "id": "reels-bottom",
-        "given": {
-          "ssacp": "reels",
-          "ssacpos": "bottom",
-          "ssacfs": "36"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "move up 50 px"
-          },
-          {
-            "kind": "not-contains",
-            "value": "move left"
-          }
-        ],
-        "files": {
-          "ssacf": {
-            "name": "sample.srt",
-            "mimeType": "text/plain",
-            "base64": "MQowMDA6MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
-          }
-        }
-      },
-      {
-        "id": "shorts-center-clear",
-        "given": {
-          "ssacp": "shorts",
-          "ssacpos": "center",
-          "ssacfs": "36"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "0 covered"
-          },
-          {
-            "kind": "contains",
-            "value": "2 cues"
-          }
-        ],
-        "files": {
-          "ssacf": {
-            "name": "sample.srt",
-            "mimeType": "text/plain",
-            "base64": "MQowMDA6MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
-          }
-        }
-      },
-      {
-        "id": "reels-top",
-        "given": {
-          "ssacp": "reels",
-          "ssacpos": "top",
-          "ssacfs": "36"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "move down 47 px"
-          }
-        ],
-        "files": {
-          "ssacf": {
-            "name": "sample.srt",
-            "mimeType": "text/plain",
-            "base64": "MQowMDA2MDA2MDEsMDAwIC0tPi0gMDA2MDA2MDMsMDAwCkkpcnN0IGN1ZSBoZXJlCgoyCjAwOjAwOjA0LDAwMCAtPi0gMDA2MDA2OjA2LDUwMApTZWNvbmQgY3VlCg=="
-          }
-        }
-      },
-      {
-        "id": "invalid-file",
-        "given": {
-          "ssacp": "tiktok",
-          "ssacpos": "bottom",
-          "ssacfs": "36"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "That file is not a valid SRT"
-          }
-        ],
-        "files": {
-          "ssacf": {
-            "name": "notes.txt",
-            "mimeType": "text/plain",
-            "base64": "aGVsbG8="
-          }
-        },
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The SRT is read by the visitor's own browser; no bytes leave the device, on any plan."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Reads the visitor's local SRT file in the browser, draws each cue at a preset subtitle position on a 1080x1920 phone frame with the chosen platform's blocked zones, and lists every cue that overlaps, with the direction and pixels to move it."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "2398349aaf7ba19a09c7fac4c191c6fd6b543fa5a1ae5a78e99b1132827de02b",
   "assetPlan": [
-  {
-    "path": "/images/how-the-check-works.png",
-    "subject": "a phone on a tripod filming a vertical video at a desk",
-    "purpose": "",
-    "alt": "A phone on a small tripod filming a vertical video at a desk",
-    "source": "https://images.pexels.com/photos/13991783/pexels-photo-13991783.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/video-recording-of-nature-with-smartphone-13991783/",
-    "license": "pexels-license",
-    "attribution": "Matheus Bertelli via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "square-cut to the column width under the steps, brightness .9, caption at its left edge"
-  },
-  {
-    "path": "/images/entities/checks-per-month.svg",
-    "subject": "Checks a month",
-    "purpose": "",
-    "alt": "Checks a month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "checks-per-month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cues-per-file.svg",
-    "subject": "Cues per file",
-    "purpose": "",
-    "alt": "Cues per file",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cues-per-file",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/platforms-at-once.svg",
-    "subject": "Platforms at once",
-    "purpose": "",
-    "alt": "Platforms at once",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "platforms-at-once",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-files.svg",
-    "subject": "Subtitle files in one batch",
-    "purpose": "",
-    "alt": "Subtitle files in one batch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "batch-files",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-projects.svg",
-    "subject": "Saved projects",
-    "purpose": "",
-    "alt": "Saved projects",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "saved-projects",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/preset-remembered.svg",
-    "subject": "Caption box remembered",
-    "purpose": "",
-    "alt": "Caption box remembered",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "preset-remembered",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/marked-frame-export.svg",
-    "subject": "Marked-frame export",
-    "purpose": "",
-    "alt": "Marked-frame export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "marked-frame-export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/spreadsheet-export.svg",
-    "subject": "Spreadsheet export",
-    "purpose": "",
-    "alt": "Spreadsheet export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "spreadsheet-export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/how-the-check-works.png",
+      "subject": "a phone on a tripod filming a vertical video at a desk",
+      "purpose": "",
+      "alt": "A phone on a small tripod filming a vertical video at a desk",
+      "source": "https://images.pexels.com/photos/13991783/pexels-photo-13991783.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/video-recording-of-nature-with-smartphone-13991783/",
+      "license": "pexels-license",
+      "attribution": "Matheus Bertelli via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "square-cut to the column width under the steps, brightness .9, caption at its left edge"
+    },
+    {
+      "path": "/images/entities/checks-per-month.svg",
+      "subject": "Checks a month",
+      "purpose": "",
+      "alt": "Checks a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "checks-per-month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cues-per-file.svg",
+      "subject": "Cues per file",
+      "purpose": "",
+      "alt": "Cues per file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cues-per-file",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/platforms-at-once.svg",
+      "subject": "Platforms at once",
+      "purpose": "",
+      "alt": "Platforms at once",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "platforms-at-once",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-files.svg",
+      "subject": "Subtitle files in one batch",
+      "purpose": "",
+      "alt": "Subtitle files in one batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch-files",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-projects.svg",
+      "subject": "Saved projects",
+      "purpose": "",
+      "alt": "Saved projects",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-projects",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/preset-remembered.svg",
+      "subject": "Caption box remembered",
+      "purpose": "",
+      "alt": "Caption box remembered",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "preset-remembered",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/marked-frame-export.svg",
+      "subject": "Marked-frame export",
+      "purpose": "",
+      "alt": "Marked-frame export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "marked-frame-export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/spreadsheet-export.svg",
+      "subject": "Spreadsheet export",
+      "purpose": "",
+      "alt": "Spreadsheet export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "spreadsheet-export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#0F6B4F;--surface:#157A5B;--text:#FFFFFF;--accent:#FFD23F;--secondary:#E6F6EE;--on-accent:#10241D}\nhtml{background:var(--background)}\nbody{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--text);line-height:1.6}\nh1,h2,h3{font-family:'Anta','Hanken Grotesk',sans-serif;font-weight:400;letter-spacing:0}\na{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}\na:hover{color:#FFE58A}\n:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.ss-tool{background:var(--surface);border-radius:22px}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;font-weight:700;transition:transform .15s ease,background .15s ease}\n.ss-primary:hover{background:#FFE063}\n.ss-primary:active{transform:translateY(2px);background:#F2C22A}\n.ss-primary[aria-disabled=\"true\"]{background:var(--accent);color:var(--on-accent);opacity:.45;cursor:not-allowed}\n.ss-drop{border:2px dashed rgba(255,255,255,.65);border-radius:14px;background:rgba(255,255,255,.06);transition:border-color .15s ease,background .15s ease}\n.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent);background:rgba(255,210,63,.12)}\nselect{appearance:none;background-repeat:no-repeat}\ninput[type=range]{accent-color:var(--accent)}\n[data-state=result] .ss-tool-output{animation:arrive .4s cubic-bezier(.3,0,.2,1)}\n@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "srt-safe-area-check"
+    "executableCapabilityIds": [
+      "srt-safe-area-check"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Anta:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anta:wght@400;700&display=swap"],
   "ogImage": "/images/how-the-check-works.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Checker",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Checker",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Subtitle Safe Area Checker is an independent site run by its owner and is not affiliated with TikTok, Meta or YouTube. Platform margins other than TikTok's published guidance are estimates; check one real frame before you post.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "Subtitle Safe Area Checker is an independent site run by its owner and is not affiliated with TikTok, Meta or YouTube. Platform margins other than TikTok's published guidance are estimates; check one real frame before you post."
 }
