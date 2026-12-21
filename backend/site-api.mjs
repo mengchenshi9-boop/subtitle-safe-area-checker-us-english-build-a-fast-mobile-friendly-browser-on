@@ -215,7 +215,7 @@ function clientIp(request) {
 
 async function rateLimited(env, ip) {
   if (!env.DB) return false;
-  const row = await env.DB.prepare("SELECT COUNT(*) AS c FROM contact_messages WHERE ip_hash = ? AND created_at > ?")
+  const row = await env.DB.prepare("SELECT COUNT(*) AS c FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at > ?")
     .bind(await digest(ip), Date.now() - 3600000).first();
   return (row?.c || 0) >= 5;
 }
@@ -229,8 +229,12 @@ async function contact(request, env) {
   const message = String(body?.message || "").trim();
   const email = String(body?.email || "").trim();
   if (!message || message.length > 5000 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "invalid_input" }, 400);
-  await env.DB.prepare("INSERT INTO contact_messages (email, kind, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(email.slice(0, 200), String(body.kind || "other").slice(0, 40), message, await digest(ip), Date.now()).run();
+  const name = String(body?.name || "").trim().slice(0, 200);
+  const id = "msg_" + (Array.from(crypto.getRandomValues(new Uint8Array(8))).map((b) => b.toString(16).padStart(2, "0")).join("")).slice(0, 16);
+  let path = "/contact/";
+  try { path = new URL(request.url).pathname; } catch {}
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, ip_hash, created_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(id, path, JSON.stringify({ name, email: email.slice(0, 200), message }), await digest(ip), Date.now()).run();
   return json({ ok: true, retention_days: 90 });
 }
 

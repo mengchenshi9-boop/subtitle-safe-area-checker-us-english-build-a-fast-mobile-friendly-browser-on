@@ -8,24 +8,25 @@ import { Section, Closing, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type Item = { title?: string; body?: string };
-type Block = { id: string; title: string; body?: string; items?: Item[]; table?: { head?: string[]; rows?: { cells: (string | Item)[] }[] } };
+type Block = { id: string; title: string; body?: string; items?: Item[]; table?: { head?: string[]; columns?: string[]; rows?: { cells: (string | Item)[] }[] } };
 type Period = "monthly" | "yearly";
 
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
-/** Pro and Studio prices as the pricing copy states them (site facts): monthly, and the yearly equivalent. */
+/** Pro and Studio prices as the pricing contract sells them: $3 and $9 a month, $29 and $89 a year (billed yearly). */
 const PLAN_PRICES: Record<string, { monthly: number; yearly: number; billed: number }> = {
-  pro: { monthly: 3, yearly: 2.42, billed: 29 },
-  studio: { monthly: 9, yearly: 7.42, billed: 89 },
+  pro: { monthly: 3, yearly: 29, billed: 29 },
+  studio: { monthly: 9, yearly: 89, billed: 89 },
 };
 const PERIOD_LABEL: Record<Period, string> = { monthly: "monthly", yearly: "yearly" };
 
-function PlanCard({ id, name, body, period, price, billed, dataHidden }: { id: string; name: string; body: string; period: Period; price: number; billed?: number; dataHidden?: boolean }) {
+function PlanCard({ id, name, body, period, price, billed, dataHidden, comingSoon, selling }: { id: string; name: string; body: string; period: Period; price: number; billed?: number; dataHidden?: boolean; comingSoon: string; selling: boolean }) {
   return (
     <article className="ss-plan" id={`plan-${id}-${period}`} data-plan={id} data-period={period} aria-hidden={dataHidden || undefined}>
       <h3 className="ss-plan-name">{name}</h3>
+      {!selling ? <p className="ss-plan-soon">{comingSoon}</p> : null}
       <p className="ss-plan-price"><span className="ss-plan-amount">{money(price)}</span><span className="ss-plan-per">/ {PERIOD_LABEL[period]}</span></p>
-      <p className="ss-plan-terms">{period === "yearly" && billed != null ? `billed ${money(billed)} once a year` : period === "monthly" ? "billed monthly" : ""}</p>
+      <p className="ss-plan-terms">{period === "yearly" && billed != null ? `billed yearly: ${money(billed)} a year` : period === "monthly" ? "billed monthly" : ""}</p>
       <p className="ss-plan-desc">{body}</p>
     </article>
   );
@@ -43,7 +44,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const planItems = plansSection?.items ?? [];
   const free = planItems.find((i) => /free/i.test(i.title ?? ""));
   const paid = planItems.filter((i) => PLAN_PRICES[(i.title ?? "").toLowerCase()]);
-  const head = comparison?.table?.head ?? [];
+  const head = comparison?.table?.head ?? comparison?.table?.columns ?? [];
   const rows = comparison?.table?.rows ?? [];
   return (
     <div className="ss-shell">
@@ -52,7 +53,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       <main id="main">
         <header className="ss-section ss-band article-head">
           <div className="ss-container">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             <Copy text={content.heroText} />
             {!selling ? <p className="ss-note">{t.pricingSalesPaused}</p> : null}
           </div>
@@ -72,10 +73,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               </article>
             ) : null}
             {paid.map((p) => {
-              const id = (p.title ?? "").toLowerCase();
+              const id = (p.title ?? "").toLowerCase().replace(/,.*/, "").trim();
               const prices = PLAN_PRICES[id];
               return (["monthly", "yearly"] as Period[]).map((per) => (
-                <PlanCard key={`${id}-${per}`} id={id} name={p.title ?? id} body={(p.body ?? "").replace(/^\$[0-9.]+ a month\.?\s*/, "")} period={per} price={prices[per]} billed={prices.billed} dataHidden={per !== period} />
+                <PlanCard key={`${id}-${per}`} id={id} name={id[0].toUpperCase() + id.slice(1)} body={(p.body ?? "").replace(/^\$[0-9.]+ a month\.?\s*/, "")} period={per} price={prices[per]} billed={prices.billed} dataHidden={per !== period} comingSoon={t.comingSoon} selling={selling} />
               ));
             })}
           </div>

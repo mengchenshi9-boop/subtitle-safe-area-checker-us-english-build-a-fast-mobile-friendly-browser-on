@@ -65,6 +65,7 @@ const primary = {
   payYearly: "Yearly",
 
   pricingSalesPaused: "Purchases are paused on this preview. The plans below show what Pro and Studio include.",
+  comingSoon: "Coming soon",
   pricingPlansTitle: "Plans",
   periodLabel: "Billing period",
   perMonth: "/mo",
