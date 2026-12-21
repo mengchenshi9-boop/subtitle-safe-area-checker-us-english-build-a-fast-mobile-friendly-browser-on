@@ -239,3 +239,35 @@ a, summary, button { cursor: pointer; }
 .ss-footer-groups nav { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .ss-footer-groups nav a { display: block; padding: 4px 0; }
 .ss-footer-title { font-size: 14px; color: var(--text-muted); font-weight: 600; margin: 0 0 8px; }
+
+/* Result layout: one column tool; frame beside the summary, report full width. */
+.ss-tool .ssac-result { display: grid; gap: 24px; width: 100%; }
+[data-operation="tool-spec"] .ss-tool-body[data-split]:has(.ssac-report) { grid-template-columns: minmax(0, 1fr); }
+.ss-tool .ssac-out-wrap, .ss-tool .ssac-result .ssac-out-wrap { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: center; justify-items: stretch; width: 100%; max-width: none; margin: 0; }
+.ss-tool .ssac-result .ssac-frame-wrap { justify-items: start; width: 100%; }
+.ss-tool .ssac-result .ssac-frame, .ss-tool .ssac-result .ssac-out-wrap .ssac-frame { width: 100%; max-width: 230px; height: auto; }
+.ss-tool .ssac-out { align-self: center; }
+.ss-tool .ssac-summary { font-size: 22px; }
+@media (max-width: 900px) {
+  .ss-tool .ssac-out-wrap, .ss-tool .ssac-result .ssac-out-wrap { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
+  .ss-tool .ssac-result .ssac-frame, .ss-tool .ssac-result .ssac-out-wrap .ssac-frame { max-width: 150px; }
+  .ss-tool .ssac-summary { font-size: 18px; }
+  .ss-tool .ssac-report { overflow-x: auto; }
+}
+
+/* Result polish: stronger zone shading, tighter desktop frame, readable phone table. */
+.ssac-zone { fill: rgba(255, 59, 48, 0.34); }
+.ssac-frame text, .ssac-zone-label { fill: #fff; }
+.ss-tool .ssac-out-wrap .ssac-frame { width: min(100%, 190px); }
+.ssac-table { min-width: 480px; }
+@media (max-width: 900px) { .ss-tool .ssac-out-wrap .ssac-frame { width: min(100%, 150px); } }
+
+/* Result layout: frame beside its verdict on desktop, stacked on a phone. */
+@media (min-width: 901px) {
+  .ss-tool .ssac-out-wrap { flex-direction: row; align-items: center; gap: 24px; }
+  .ss-tool .ssac-out-wrap .ssac-frame { width: 280px; flex: none; }
+}
+@media (max-width: 900px) { .ss-tool .ssac-out-wrap .ssac-frame { width: min(100%, 170px); } }
+.ss-tool .ssac-zone { fill: #FF3B30; fill-opacity: .55; stroke: #B42318; stroke-width: 6; }
+.ss-tool .ssac-summary { font-variant-numeric: normal; word-spacing: -0.05em; }
+@media (max-width: 900px) { .ss-tool .ssac-out-wrap .ssac-frame { width: min(100%, 170px); align-self: center; } }
