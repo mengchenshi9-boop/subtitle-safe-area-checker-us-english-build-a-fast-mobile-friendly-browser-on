@@ -193,6 +193,9 @@ export function SafeAreaTool({ t, language }: { t: UiStrings; language: string }
               <button type="button" className="ss-button ss-button-secondary" onClick={downloadText}>{t.downloadText}</button>
               <button type="button" className="ss-button ss-button-secondary" onClick={downloadPng}>{t.downloadPng}</button>
               {note ? <p className="ssac-note" role="status">{note}</p> : null}
+              <p className="ssac-feedback">
+                <a href="/contact/">{t.feedbackInvite}</a>
+              </p>
             </div>
           </div>
           ) : null}

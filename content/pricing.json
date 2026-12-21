@@ -39,6 +39,48 @@
       ]
     },
     {
+      "id": "example",
+      "title": "What a check looks like",
+      "body": "One real check, made with the free checker on the home page: the two-line sample SRT, caption box 864 px wide and centred at the bottom, TikTok selected. Cue 1 starts at 00:00:01,000. Its box runs into TikTok's sound-disc zone, so the free result flags it and names the move.",
+      "items": [
+        {
+          "title": "Free result",
+          "body": "The flagged cue list on one platform: time, cue text, the zone it covers and its fix, move left 32 px. Copy the list or download the transparent PNG overlay."
+        },
+        {
+          "title": "Pro result",
+          "body": "The same cue on TikTok, Reels, Shorts and Story side by side (move left 32 px on TikTok, move up 50 px on Reels at the bottom), plus an exported frame marked with the time and the pixels to move."
+        }
+      ],
+      "table": {
+        "caption": "Cue 1 of the sample SRT, bottom position, 864 px box",
+        "columns": [
+          "Time",
+          "Platform",
+          "Zone covered",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "00:00:01,000",
+              "TikTok",
+              "Sound disc",
+              "move left 32 px"
+            ]
+          },
+          {
+            "cells": [
+              "00:00:01,000",
+              "Instagram Reels",
+              "Bottom bar",
+              "move up 50 px"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "comparison",
       "title": "Compare the plans",
       "body": "The rows below are what separates the plans.",

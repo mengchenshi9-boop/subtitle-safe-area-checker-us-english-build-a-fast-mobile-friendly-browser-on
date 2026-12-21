@@ -8,7 +8,7 @@ import { Section, Closing, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type Item = { title?: string; body?: string };
-type Block = { id: string; title: string; body?: string; items?: Item[]; table?: { head?: string[]; columns?: string[]; rows?: { cells: (string | Item)[] }[] } };
+type Block = { id: string; title: string; body?: string; items?: Item[]; table?: { head?: string[]; columns?: string[]; rows?: { cells: (string | Item)[] }[]; caption?: string } };
 type Period = "monthly" | "yearly";
 
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
@@ -38,7 +38,10 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as Block[];
   const plansSection = sections.find((s) => s.id === "plans");
   const comparison = sections.find((s) => s.id === "comparison");
-  const rest = sections.filter((s) => s.id !== "plans" && s.id !== "comparison" && s.id !== "trust");
+  const example = sections.find((s) => s.id === "example");
+  const exampleHead = example?.table?.columns ?? [];
+  const exampleRows = example?.table?.rows ?? [];
+  const rest = sections.filter((s) => s.id !== "plans" && s.id !== "comparison" && s.id !== "trust" && s.id !== "example");
   const tail = sections.filter((s) => s.id === "trust");
   const selling = Boolean(config.publicSalesAllowed);
   const planItems = plansSection?.items ?? [];
@@ -82,6 +85,35 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </div>
           <p className="ss-note">{plansSection?.body}</p>
         </Section>
+        {example ? (
+          <Section id="example" title={example.title}>
+            <Copy text={example.body} />
+            <div className="ss-example">
+              {example.items?.length ? (
+                <ul className="ss-points">
+                  {example.items.map((it, k) => <li key={k}><strong>{it.title}</strong>{it.body ? <> — {inline(it.body)}</> : null}</li>)}
+                </ul>
+              ) : null}
+              <figure className="ss-example-frame" aria-label={example.table?.caption ?? example.title}>
+                <div className="ss-example-phone">
+                  <span className="ss-example-caption">This is the first caption line</span>
+                </div>
+                <figcaption>00:00:01,000 · move left 32 px</figcaption>
+              </figure>
+            </div>
+            {exampleRows.length ? (
+              <div className="ss-scroll">
+                <table className="ss-table">
+                  {example.table?.caption ? <caption>{example.table.caption}</caption> : null}
+                  <thead><tr>{exampleHead.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
+                  <tbody>
+                    {exampleRows.map((r, i) => <tr key={i}>{r.cells.map((c, k) => <th key={k} scope={k === 0 ? "row" : undefined}>{typeof c === "string" ? inline(c) : c.title}</th>)}</tr>)}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+          </Section>
+        ) : null}
         {comparison ? (
           <Section id="comparison" title={comparison.title} band>
             <div className="ss-scroll">
