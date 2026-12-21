@@ -8,38 +8,6 @@
       "label": "Try the free checker",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "paypal"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "paypal"
-    },
-    {
-      "label": "Get Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "paypal"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "paypal"
     }
   ],
   "sections": [

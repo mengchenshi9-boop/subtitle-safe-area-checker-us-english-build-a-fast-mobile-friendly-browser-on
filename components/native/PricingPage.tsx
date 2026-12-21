@@ -75,7 +75,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               const id = (p.title ?? "").toLowerCase();
               const prices = PLAN_PRICES[id];
               return (["monthly", "yearly"] as Period[]).map((per) => (
-                <PlanCard key={`${id}-${per}`} id={id} name={p.title ?? id} body={p.body ?? ""} period={per} price={prices[per]} billed={prices.billed} dataHidden={per !== period} />
+                <PlanCard key={`${id}-${per}`} id={id} name={p.title ?? id} body={(p.body ?? "").replace(/^\$[0-9.]+ a month\.?\s*/, "")} period={per} price={prices[per]} billed={prices.billed} dataHidden={per !== period} />
               ));
             })}
           </div>

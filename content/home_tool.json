@@ -19,59 +19,71 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Your subtitle file carries no screen position, so the checker draws each cue at a standard caption box on a 1080 x 1920 phone frame and tests it against the platform's safe margins. Other checkers make you draw a box around each caption by hand, one frame at a time ([CheckSafeZones](https://checksafezones.com/), read 21 Dec 2026).",
-      "steps": [
+      "body": "An SRT file says when each caption appears, not where. The checker draws every cue in one caption box on a 1080 x 1920 phone frame, laid out from the position and caption size you pick, and tests that box against the interface zones of the platform you chose. Choose a file, pick TikTok, Instagram Reels, YouTube Shorts or Instagram Stories, set the caption position (bottom, centre or top) and the font size, then press Check. Any cue whose box crosses a covered zone is listed with its number, time and the exact pixel move that clears it; the frame shows the box over the real zones so you can see the problem before you fix it.",
+      "items": [
         {
-          "title": "Import your SRT",
-          "body": "Choose the subtitle file your editor exported. The list of covered cues appears in seconds."
+          "title": "Caption box",
+          "body": "864 pixels wide, centred, with a height of about 1.3 times the font size per line, matching how a phone renders default captions."
         },
         {
-          "title": "Pick a platform",
-          "body": "Select TikTok, Reels, Shorts or Story. The frame shows where that app's tabs, caption and buttons sit."
+          "title": "Positions",
+          "body": "Bottom sits with its lower edge at y1600, Top with its upper edge at y300, and Centre is halfway between them."
         },
         {
-          "title": "Read the overlap list",
-          "body": "Each cue that crosses a blocked zone comes with its time and a fix, such as move up 146 px."
+          "title": "Covered zones",
+          "body": "Each platform's buttons, handles and captions are drawn at the measured positions of the live app."
         },
         {
-          "title": "Fix it in your editor",
-          "body": "In CapCut or whichever editor you use, shift the whole caption box by that amount and export again."
+          "title": "Fixes",
+          "body": "Every flagged cue names a direction and a distance, such as move up 50 px, and a rewritten SRT applies them."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What to know before you rely on it",
-      "body": "The check is free with no account. Each run checks one platform, and the margins are the platforms' published guidance turned into pixels.",
+      "body": "The checker tests caption position, not timing or wording. It reads SubRip files only, so convert WebVTT or ASS to SRT first, and it assumes the captions are rendered as one box of the size you set: a player that styles captions differently will place them differently. Zones follow the app layouts measured at the last update, and apps change their interfaces, so re-check a pinned or live video after an app update.",
       "items": [
         {
-          "title": "One platform at a time",
-          "body": "Pick TikTok, Reels, Shorts or Spotlight and the file is checked against that app's covered areas. Change the platform and the same file is checked again, with no second upload."
+          "title": "Moves are suggestions",
+          "body": "The listed pixel moves are computed from the zones. Apply them with the fixed SRT export, then watch the result once."
         },
         {
-          "title": "Margins are estimates",
-          "body": "TikTok publishes safe-zone guidance and template files instead of fixed pixels, and says the zone shifts with caption length ([TikTok Creator Academy](https://www.tiktok.com/creators/creator-portal/en-us/getting-started/video-basics/safe-zones/), [TikTok Ads Help Center](https://ads.tiktok.com/help/article/video-ads-specifications)). [Meta's Reels ad specs](https://www.facebook.com/business/ads-guide/update/video/instagram-reels) give percentages, which are converted to pixels here."
+          "title": "One platform per check",
+          "body": "Each pass tests one platform. Switch the platform to test the same file against another."
         }
       ]
     },
     {
       "id": "start",
       "title": "Check before you post",
-      "body": "One file in, one list out: [run the free checker](/) now."
+      "body": "Run the file here, read the flagged cues and download the fixed SRT before the video leaves your phone. The check is free and needs no account."
     }
   ],
   "faq": [
     {
-      "question": "What is a safe zone in a vertical video?",
-      "answer": "The part of a 9:16 frame that stays clear of an app's interface: tabs at the top, the caption and buttons at the bottom, the icon column on one side. A caption inside the TikTok safe zone stays readable. One outside it gets covered."
+      "question": "Is the checker free?",
+      "answer": "Yes. Checking one platform at a time is free, with no account and no monthly limit, and runs in your browser."
     },
     {
-      "question": "Does the checker upload my subtitle file?",
-      "answer": "No. The SRT is read by your own browser and nothing is sent to a server, on the free plan or a paid one."
+      "question": "Which subtitle formats can I check?",
+      "answer": "SubRip (.srt) only. WebVTT and ASS files are not read yet; convert them to SRT first."
     },
     {
-      "question": "Why do captions look fine in my editor but covered in the app?",
-      "answer": "Editors show a clean frame. TikTok, Reels and Shorts then draw their own interface on top of it. Safe margins differ from one app to the next, so a caption that is clear on one platform can sit under buttons on another."
+      "question": "What counts as covered?",
+      "answer": "A caption box that overlaps one of the platform's interface zones: for TikTok, Instagram Reels, YouTube Shorts and Instagram Stories."
+    },
+    {
+      "question": "Can I check two platforms at once?",
+      "answer": "Not on the free checker: switch the platform and run again. Pro adds all four in one pass."
+    },
+    {
+      "question": "Does the picture move when I change a fix?",
+      "answer": "Yes. The suggested pixel move is applied live to the frame and to the box coordinates, and you can export the fixed SRT."
+    },
+    {
+      "question": "Does my file leave my computer?",
+      "answer": "No. The check runs entirely in this tab; the file is not uploaded."
     }
   ],
   "schema": {

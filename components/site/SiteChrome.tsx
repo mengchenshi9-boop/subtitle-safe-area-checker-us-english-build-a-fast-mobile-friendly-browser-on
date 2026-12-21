@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Brand, Footer, Header } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 
 export type NavLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: NavLink[] };
@@ -26,12 +27,12 @@ function navLinks(links: NavLink[], pathname: string) {
   ));
 }
 
-export function SiteHeader(p: SiteChromeConfig | { config: SiteChromeConfig }) {
+export function SiteHeader(p: { config: SiteConfig; currentPath?: string } | SiteChromeConfig) {
   const raw = ("config" in p ? p.config : p) as SiteChromeConfig;
   const { brandName, brandLogo } = raw; const language = raw.language ?? "en";
   const nav = linksOf(raw.nav);
   const t = uiStringsFor(language);
-  const brandNode = <Brand name={brandName} logo={brandLogo ? <img src={brandLogo} alt="" width={28} height={28} /> : <Logo />} />;
+  const brandNode = <Brand name={brandName} logo={brandLogo ? <img className="brand-logo" src={brandLogo} alt="" width={28} height={28} /> : <Logo />} />;
   const pathname = usePathname().replace(/\/$/, "") + "/";
   return (
     <Header
@@ -42,20 +43,20 @@ export function SiteHeader(p: SiteChromeConfig | { config: SiteChromeConfig }) {
   );
 }
 
-export function SiteFooter(p: SiteChromeConfig | { config: SiteChromeConfig }) {
+export function SiteFooter(p: { config: SiteConfig } | SiteChromeConfig) {
   const raw = ("config" in p ? p.config : p) as SiteChromeConfig;
   const footerNote = raw.footerNote ?? ""; const language = raw.language ?? "en";
   const footerGroups = groupsOf(raw.footerGroups);
   const t = uiStringsFor(language);
-  const smallNode = <p className="ss-footer-small">{footerNote}</p>;
+  const smallNode = <>{footerNote}</>;
   return (
     <Footer smallprint={smallNode}>
-      {footerGroups.map((group) => (
+      <div className="ss-footer-groups">{footerGroups.map((group) => (
         <nav key={group.title} aria-label={group.title}>
           <p className="ss-footer-title">{group.title}</p>
           {group.links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>
-      ))}
+      ))}</div>
     </Footer>
   );
 }

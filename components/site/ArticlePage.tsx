@@ -18,6 +18,9 @@ export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "C
     <div className="ss-shell">
       <a className="ss-skip" href="#main">{t.skipToContent}</a>
       <SiteHeader config={config} />
+      {content.schema ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }} />
+      ) : null}
       <div className="ss-page">
         <header className="ss-section ss-lines ss-band article-head">
           <div className="ss-container">
