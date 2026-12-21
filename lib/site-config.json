@@ -210,6 +210,17 @@
       "copyContractRef": "copy:cda023fd7eb5b8a8c30467e4656efe01701a3dbf08c518ed4d822f5a2e764a75",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/guides/safe-zone-checker-methodology/",
+      "contentKey": "guides-safe-zone-checker-methodology",
+      "role": "guide",
+      "title": "Safe Zone Checker Methodology: How Overlays Are Measured",
+      "description": "How the checker derives its TikTok, Reels and Shorts safe zone overlays, what a test assumes, and the limits of the method.",
+      "index": true,
+      "navLabel": "Methodology",
+      "lastModified": "2026-12-21",
+      "canonical": "/guides/safe-zone-checker-methodology/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Methodology",
+      "href": "/guides/safe-zone-checker-methodology/"
     }
   ],
   "navGroups": [],

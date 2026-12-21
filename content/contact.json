@@ -8,7 +8,7 @@
     {
       "id": "what-to-write",
       "title": "What to include",
-      "body": "Each kind of message goes faster with one or two details.",
+      "body": "Each kind of message goes faster with one or two details. To judge a fix before you write, the [methodology](/guides/safe-zone-checker-methodology/) page explains how each zone was measured. ",
       "items": [
         {
           "title": "A check that looks wrong",

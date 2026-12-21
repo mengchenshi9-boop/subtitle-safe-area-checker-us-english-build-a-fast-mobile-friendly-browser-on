@@ -1,0 +1,125 @@
+{
+  "title": "Safe Zone Checker Methodology: How Overlays Are Measured",
+  "description": "How the checker derives its TikTok, Reels and Shorts safe zone overlays, what a test assumes, and the limits of the method.",
+  "h1": "How the safe zone checker measures covered zones",
+  "heroText": "The checker reads your SRT, draws each cue in a caption box on a 1080 x 1920 frame, and compares that box with the zones the platform's buttons, handles and captions actually cover. This page explains where those zones come from, what a test assumes, and where the method stops. If you just want results, the [checker](/) is on the home page.",
+  "ctas": [
+    {
+      "label": "Open the checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-safe-zone",
+      "title": "What a safe zone is",
+      "body": "Vertical video has two reference areas: the action-safe area, the outer limit for anything that moves or matters, and the smaller title-safe area, where text belongs. On TikTok, Reels and Shorts the top and bottom strips of the frame hold the caption, the account handle, the action buttons and the description, so a subtitle placed there risks being covered before anyone reads it. No platform rejects a caption outside the title-safe area: it simply competes with the interface. On TikTok a bottom caption can sit directly under the sound bar and description, while on Reels and Shorts the same spot holds the caption and the reply field. The result is the same either way: viewers see half a line, and you find out after publishing.",
+      "items": [
+        {
+          "title": "Action-safe area",
+          "body": "The outer band where movement and important picture content should stay. Something inside it can still be clipped on some devices, so nothing you rely on belongs in the last few pixels of the frame."
+        },
+        {
+          "title": "Title-safe area",
+          "body": "The inner area where readable text belongs. Subtitles sit inside it so that neither cropping nor the app's interface covers them."
+        }
+      ]
+    },
+    {
+      "id": "srt-stores-no-position",
+      "title": "An SRT stores timing, not position",
+      "body": "An SRT file records when each cue starts and ends and what it says. It records nothing about where the text sits, its size or its line breaks. So the checker has to draw the cues somewhere, and it uses a caption box preset: 864 px wide, centred on the frame, with each line about 1.3 times the font size in height, laid out over a 1080 x 1920 frame. If your edit places captions differently, adjust the preset before checking: a wider box, a different vertical position or a bigger font changes which cues are flagged. The closer the preset matches your editor's caption style, the truer the list of covered cues.",
+      "items": [
+        {
+          "title": "Matching the preset to your edit",
+          "body": "Open your finished video in your editor, note how wide the caption sits and how large the type is against the frame, and set the preset to match before you import the SRT. A mismatch here is the most common reason a flagged cue looks fine on screen, or the reverse."
+        }
+      ]
+    },
+    {
+      "id": "how-zones-were-derived",
+      "title": "How each platform's zones were derived",
+      "body": "The covered zones are not guesses. Each one was drawn at measured positions of the live app's buttons, handles and captions, and every margin carries its source and the date it was last checked, shown with the overlay in the checker. Where a margin could not be measured directly and is an estimate, the page and the overlay say so. That is what lets the numbers be audited: every value has a trail back to something observed in the app, and nothing is presented as measured that was not.",
+      "items": [
+        {
+          "title": "Sources and check dates",
+          "body": "Each margin is stored with the reference it came from and when it was confirmed against the live app. When an interface changes and a margin is re-measured, both are updated together."
+        },
+        {
+          "title": "Estimates are labelled",
+          "body": "A few small elements move between sessions and cannot be pinned to one number. Those margins are marked as estimates where you see them, so you know which edges to trust hardest."
+        }
+      ]
+    },
+    {
+      "id": "why-zones-differ",
+      "title": "Why the zones differ between TikTok, Reels and Shorts",
+      "body": "All three apps use the same vertical frame, but each lays out its own interface differently: the right-hand action column sits at a different height, the caption block takes a different share of the bottom, and TikTok's bottom bar and scroll indicator add coverage the other two do not have. A cue that clears the title-safe area on Shorts can still fall inside the caption zone on TikTok. That is why the check runs per platform, and why seeing several platforms side by side is part of the paid plans described on the [pricing](/pricing/) page.",
+      "items": [
+        {
+          "title": "Same frame, different furniture",
+          "body": "The frame is identical across apps; only the interface placed on top of it changes. So one video needs one caption position that clears the worst of the platforms you post to, or a separate export per platform."
+        }
+      ]
+    },
+    {
+      "id": "how-a-frame-is-tested",
+      "title": "How a frame is tested",
+      "body": "Every check runs on the same assumptions. The frame is 1080 x 1920, a 9:16 aspect ratio, the standard vertical export. The caption box can be placed Bottom, Top or Centre; Bottom is the default because that is where most editors put burned-in subtitles. The result also depends on the device assumptions behind the measured zones: the overlays reflect the app as seen on the devices used to measure them. Change the caption position or the box preset and the same file produces a different list.",
+      "items": [
+        {
+          "title": "A worked example",
+          "body": "Take an SRT with 40 cues, the caption box at Bottom, 864 px wide, on a TikTok check. The checker parses the file, draws each cue in the box in sequence and compares the box's lower edge with TikTok's bottom covered zone. Say cue 12 is a long two-line caption that pushes the box down into the caption-and-handle area: the list shows cue 12 with a time, the zone it enters and a pixel value to move it up. Shorten the cue to one line or raise the box by that value in your editor, re-export the SRT, and run the check again: cue 12 clears, and the other 39 were never flagged. The fix you apply in your editor is the same number the list gives you."
+        },
+        {
+          "title": "Bottom, Top or Centre",
+          "body": "Bottom is checked against the interface strips at the foot of the frame; Top against the status, search and tab areas; Centre against almost nothing on most platforms, which is why it is the safest position and the least used. Pick the position your edit actually uses, not the one you wish it used."
+        },
+        {
+          "title": "A likely mistake: checking the wrong position",
+          "body": "If your captions sit at the top of the frame but the check runs with Bottom selected, every result is about a box your video does not have. Confirm the position setting matches your edit before you trust the list."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "The limits of the method",
+      "body": "The overlays are measured, not guaranteed. Three things can shift real zones away from them: platform UI updates that move buttons or captions after the last check date, interfaces the platforms A/B test so two viewers see different layouts, and device-to-device differences in how the app draws its interface. Because of this, each check covers one platform at a time, and every suggested move is a suggestion to verify once: preview the fixed video on your own phone before you publish. The method tells you where the interface was, on the devices measured, on the check date shown; a ten-second look at your phone closes the gap.",
+      "items": [
+        {
+          "title": "UI updates",
+          "body": "Apps redesign their layouts without notice. The check date on each margin tells you how fresh the measurement is."
+        },
+        {
+          "title": "A/B tested interfaces",
+          "body": "Some layouts are shown only to part of the audience. A zone measured from one variant may not match what every viewer sees."
+        },
+        {
+          "title": "Device differences",
+          "body": "Screen proportions and font scaling change how far interface elements reach into the frame from one phone to the next."
+        }
+      ]
+    },
+    {
+      "id": "report-a-mismatch",
+      "title": "How to report a mismatch",
+      "body": "If the real interface on your device covers an area the overlay shows as clear, tell us via the [contact](/contact/) page. Include the platform, the device you saw it on, and where the real interface differed, for example the caption sitting higher than the overlay's zone on a given phone. Each report is checked against the live app, and when it holds up the overlay is corrected and the change is logged with a new check date, so every user benefits from one report."
+    },
+    {
+      "id": "privacy-and-scope",
+      "title": "What the check does and does not test",
+      "body": "Your subtitle file stays in your browser: nothing is uploaded, and nothing about your video leaves your device. The check tests caption position only. It does not test timing, so a cue that appears at the wrong moment is not flagged, and it does not test wording, so a typo passes. Those jobs belong to your editor; this one belongs to the checker."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the checker flag a cue that looks fine in my video?",
+      "answer": "Almost always because the caption box preset does not match your edit. The checker draws cues at the preset's width, font size and position, not where your editor placed them. Adjust the preset to match your video and run the check again."
+    },
+    {
+      "question": "Can I check several platforms with one run?",
+      "answer": "One run checks one platform, because each app covers different areas of the same frame. Side-by-side platform checks are part of the paid plans; see the [pricing](/pricing/) page."
+    }
+  ]
+}

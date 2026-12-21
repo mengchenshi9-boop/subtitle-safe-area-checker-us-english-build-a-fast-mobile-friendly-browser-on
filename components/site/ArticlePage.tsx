@@ -9,10 +9,10 @@ import { inline } from "@/components/Layout";
 type Block = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[]; steps?: { title?: string; body?: string }[] };
 
 /** A page whose sections are reading blocks: heading, prose, optional points; one closing action back to the tool. */
-export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "Check my captions", extra }: NativeRouteProps & { lead?: string; faqTitle?: string; closingLabel?: string; extra?: ReactNode }) {
+export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "Check my captions", extra, closing }: NativeRouteProps & { lead?: string; faqTitle?: string; closingLabel?: string; extra?: ReactNode; closing?: ReactNode }) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as Block[];
-  const closingAction = <ClosingToTool label={closingLabel} />;
+  const closingAction = closing ?? <ClosingToTool label={closingLabel} />;
   const last = sections[sections.length - 1];
   return (
     <div className="ss-shell">
