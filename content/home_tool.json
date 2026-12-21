@@ -1,0 +1,144 @@
+{
+  "title": "Subtitle Safe Area Checker: Find Covered Captions Free",
+  "description": "Drop in an SRT file and see which captions TikTok, Reels, Shorts or Story will cover, and how many pixels to move each one. Free, no sign-up.",
+  "h1": "Subtitle Safe Area Checker",
+  "heroText": "Drop in an SRT file and this subtitle safe area checker lists every caption that TikTok, Reels, YouTube Shorts or Story will cover, with the pixels to move each one. It is free and needs no sign-up.",
+  "ctas": [
+    {
+      "label": "Check my captions",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the check works",
+      "body": "Your subtitle file carries no screen position, so the checker draws each cue at a standard caption box on a 1080 x 1920 phone frame and tests it against the platform's safe margins. Other checkers make you draw a box around each caption by hand, one frame at a time ([CheckSafeZones](https://checksafezones.com/), read 21 Dec 2026).",
+      "steps": [
+        {
+          "title": "Import your SRT",
+          "body": "Choose the subtitle file your editor exported. The list of covered cues appears in seconds."
+        },
+        {
+          "title": "Pick a platform",
+          "body": "Select TikTok, Reels, Shorts or Story. The frame shows where that app's tabs, caption and buttons sit."
+        },
+        {
+          "title": "Read the overlap list",
+          "body": "Each cue that crosses a blocked zone comes with its time and a fix, such as move up 146 px."
+        },
+        {
+          "title": "Fix it in your editor",
+          "body": "In CapCut or whichever editor you use, shift the whole caption box by that amount and export again."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What to know before you rely on it",
+      "body": "The free plan gives you 120 checks a month, 500 cues per file and one platform at a time, counted per browser with no account.",
+      "items": [
+        {
+          "title": "Bigger files, all platforms",
+          "body": "Paid plans raise those limits and show all four platforms at once. The numbers are on the [pricing](/pricing/) page."
+        },
+        {
+          "title": "Margins are estimates",
+          "body": "TikTok publishes safe-zone guidance and template files instead of fixed pixels, and says the zone shifts with caption length ([TikTok Creator Academy](https://www.tiktok.com/creators/creator-portal/en-us/getting-started/video-basics/safe-zones/), [TikTok Ads Help Center](https://ads.tiktok.com/help/article/video-ads-specifications)). [Meta's Reels ad specs](https://www.facebook.com/business/ads-guide/update/video/instagram-reels) give percentages, which are converted to pixels here."
+        },
+        {
+          "title": "One caption position",
+          "body": "Captions placed above or below the standard box are not tested, so a quick look at one real frame is still worth it."
+        },
+        {
+          "title": "A result that looks wrong",
+          "body": "Write to us through the [contact](/contact/) page with the cue text and the fix you expected."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Check before you post",
+      "body": "One file in, one list out: [run the free checker](/) now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a safe zone in a vertical video?",
+      "answer": "The part of a 9:16 frame that stays clear of an app's interface: tabs at the top, the caption and buttons at the bottom, the icon column on one side. A caption inside the TikTok safe zone stays readable. One outside it gets covered."
+    },
+    {
+      "question": "Does the checker upload my subtitle file?",
+      "answer": "No. The SRT is read by your own browser and nothing is sent to a server, on the free plan or a paid one."
+    },
+    {
+      "question": "Why do captions look fine in my editor but covered in the app?",
+      "answer": "Editors show a clean frame. TikTok, Reels and Shorts then draw their own interface on top of it. Safe margins differ from one app to the next, so a caption that is clear on one platform can sit under buttons on another."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Subtitle Safe Area Checker",
+        "url": "https://site.example/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Reads an SRT file in the browser and lists every caption that a platform's interface will cover on a 1080 x 1920 frame, with the pixels to move each one.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Subtitle Safe Area Checker",
+            "item": "https://site.example/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a safe zone in a vertical video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The part of a 9:16 frame that stays clear of an app's interface: tabs at the top, the caption and buttons at the bottom, the icon column on one side. A caption inside the TikTok safe zone stays readable. One outside it gets covered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the checker upload my subtitle file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The SRT is read by your own browser and nothing is sent to a server, on the free plan or a paid one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do captions look fine in my editor but covered in the app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Editors show a clean frame. TikTok, Reels and Shorts then draw their own interface on top of it. Safe margins differ from one app to the next, so a caption that is clear on one platform can sit under buttons on another."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

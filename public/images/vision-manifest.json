@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T11:02:58.927Z",
+  "assets": {
+    "/images/how-the-check-works.png": {
+      "path": "/images/how-the-check-works.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A smartphone mounted on an orange-and-black tripod head records video outdoors, screen showing two people in greenery with a timer and record button; blurred natural background.",
+      "subjectTags": [
+        "smartphone",
+        "tripod",
+        "video recording",
+        "outdoors",
+        "camera app",
+        "blurred background"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T11:02:58.927Z",
+      "sourceEtag": "95ced163e740dc5c9f95e96c9c4ec560"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-21T11:02:58.927Z"
+  }
+}

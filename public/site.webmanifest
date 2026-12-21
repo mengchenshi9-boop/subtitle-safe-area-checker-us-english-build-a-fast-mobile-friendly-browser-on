@@ -1,0 +1,16 @@
+{
+  "name": "Subtitle Safe Area Checker",
+  "short_name": "Subtitle Safe Area Check",
+  "description": "Import an SRT file and see in seconds which captions a platform's buttons will cover on TikTok, Reels or Shorts, plus how many pixels to move each one. Free, no sign-up, files stay in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f6b4f",
+  "theme_color": "#0f6b4f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

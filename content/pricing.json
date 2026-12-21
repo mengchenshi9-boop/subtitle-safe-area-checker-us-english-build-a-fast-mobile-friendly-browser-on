@@ -1,0 +1,265 @@
+{
+  "title": "Safe Zone Checker Pricing: Pro and Studio | Subtitle Safe Area Checker",
+  "description": "Pro and Studio plans for checking captions against TikTok, Reels, Shorts and Story at once, with marked-frame export and batch checks. See prices and limits.",
+  "h1": "Safe zone checker pricing: Pro and Studio",
+  "heroText": "These plans are for creators and small teams who post vertical videos with captions and want to check them against several platforms before publishing. The checker itself is free to try on the [home page](/).",
+  "ctas": [
+    {
+      "label": "Try the free checker",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "paypal"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "paypal"
+    },
+    {
+      "label": "Get Studio monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "paypal"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "paypal"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every paid plan includes the whole checker; the cards show what each adds.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Import an SRT and see every covered cue with its fix, on one platform. Copy the list and download the transparent PNG overlay. No sign-up."
+        },
+        {
+          "title": "Pro",
+          "body": "$3 a month. See TikTok, Reels, Shorts and Story side by side, export frames marked with the time and pixels to move, and have your caption box remembered for the next video."
+        },
+        {
+          "title": "Pro, billed yearly",
+          "body": "$2.42 a month, save 19%, billed $29 yearly. The same Pro plan, paid once a year."
+        },
+        {
+          "title": "Studio",
+          "body": "$9 a month. Check many client files in one go, save projects to come back to, and export the full list as a spreadsheet for a client. For agencies and small teams."
+        },
+        {
+          "title": "Studio, billed yearly",
+          "body": "$7.42 a month, save 18%, billed $89 yearly. The same Studio plan, paid once a year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare the plans",
+      "body": "The rows below are what separates the plans.",
+      "table": {
+        "caption": "What each plan includes",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Checks a month",
+              "120",
+              "1,000",
+              "5,000"
+            ],
+            "status": "working",
+            "recordKey": "checks-per-month",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Cues per file",
+              "500",
+              "2,000",
+              "5,000"
+            ],
+            "status": "working",
+            "recordKey": "cues-per-file",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Platforms at once",
+              "1",
+              "4",
+              "4"
+            ],
+            "status": "working",
+            "recordKey": "platforms-at-once",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Subtitle files in one batch",
+              "1",
+              "1",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "batch-files",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Saved projects",
+              "0",
+              "0",
+              "20, kept 90 days"
+            ],
+            "status": "working",
+            "recordKey": "saved-projects",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Caption box remembered",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "preset-remembered",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Marked-frame export",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "marked-frame-export",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Spreadsheet export",
+              "No",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "spreadsheet-export",
+            "observedAt": "2026-12-21"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Plan questions",
+      "body": "Billing, cancelling and refunds are answered below."
+    },
+    {
+      "id": "trust",
+      "title": "Secure checkout",
+      "body": "Card and PayPal through a hosted checkout. Prices include any tax stated there."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How am I charged and does the plan renew?",
+      "answer": "You pay for the period you pick, monthly or yearly, and the plan renews at the same price until you cancel. The checkout page shows the amount charged today before you confirm."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account at any time. You keep the plan until the end of the period you paid for, and no reason is required. Question about a charge? Use the [contact](/contact/) page."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refund eligibility, how to ask and the timing are on the [refund policy](/refund/) page."
+    },
+    {
+      "question": "What happens to saved projects if I leave Studio?",
+      "answer": "They stay readable until the paid period ends and are then closed with the plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://site.example/#plans",
+        "name": "Subtitle Safe Area Checker plans",
+        "description": "Pro and Studio plans for the Subtitle Safe Area Checker: side-by-side platforms, marked-frame export, batch checks and saved projects.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Subtitle Safe Area Checker"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "3",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "29",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "9",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "89",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Subtitle Safe Area Checker",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

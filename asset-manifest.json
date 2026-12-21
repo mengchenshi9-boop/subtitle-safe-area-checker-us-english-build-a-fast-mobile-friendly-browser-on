@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/how-the-check-works.png",
+    "/images/vision-manifest.json",
+    "/images/entities/checks-per-month.svg",
+    "/images/entities/cues-per-file.svg",
+    "/images/entities/platforms-at-once.svg",
+    "/images/entities/batch-files.svg",
+    "/images/entities/saved-projects.svg",
+    "/images/entities/preset-remembered.svg",
+    "/images/entities/marked-frame-export.svg",
+    "/images/entities/spreadsheet-export.svg"
+  ],
+  "missing": []
+}

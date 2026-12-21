@@ -1,0 +1,87 @@
+{
+  "title": "Refunds | Subtitle Safe Area Checker",
+  "description": "How to ask Subtitle Safe Area Checker for a refund on a Pro or Studio plan, what to include in your request, and why the free tool never needs one.",
+  "h1": "Refunds",
+  "heroText": "This page is for anyone who paid for a Pro or Studio plan and wants their money back.",
+  "ctas": [
+    {
+      "label": "Send a refund request",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A request can only be matched to a payment if it names it. Put these four things in your message so it can be acted on the first time.",
+      "items": [
+        {
+          "title": "Your plan and period",
+          "body": "Say whether you pay for Pro or Studio, monthly or yearly."
+        },
+        {
+          "title": "The charge",
+          "body": "Give the date and the amount as they appear on your card or bank statement."
+        },
+        {
+          "title": "What went wrong",
+          "body": "Describe the result you expected and did not get, for example a cue with subtitle overlap that the list did not flag."
+        },
+        {
+          "title": "Your account email",
+          "body": "Use the address you signed in with when you paid."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Nothing more is needed from you once the message is sent.",
+      "steps": [
+        {
+          "title": "Your message is received",
+          "body": "It reaches the site through the [contact form](/contact/), together with the details above, and is read by the person who runs this site."
+        },
+        {
+          "title": "The payment is checked",
+          "body": "The plan, the date and the amount are compared with the payment record for your account."
+        },
+        {
+          "title": "You get an answer",
+          "body": "The reply goes to the email you gave, stating the decision and, where money is returned, when to expect it on the same card you paid with."
+        }
+      ]
+    },
+    {
+      "id": "free-tool",
+      "title": "The free tool has nothing to refund",
+      "body": "The checker itself costs nothing each time you use it: it reads your SRT file and everything stays in your browser, so there is no payment to reverse.",
+      "items": [
+        {
+          "title": "What it does",
+          "body": "It draws each cue from your file on a [1080 x 1920 phone frame](/) with the Reels safe zone marked and lists every cue that falls out of bounds, with how far to move it."
+        },
+        {
+          "title": "When a plan is involved",
+          "body": "If you paid for an export such as a PNG overlay and did not receive it, that is a refund request: use the form and say which export was missing."
+        }
+      ]
+    },
+    {
+      "id": "other-questions",
+      "title": "Other billing questions",
+      "body": "A question about what a plan includes is not a refund request.",
+      "items": [
+        {
+          "title": "Plan details",
+          "body": "See [what each paid plan includes](/pricing/) before you write, so your message names the right one."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Terms of Service | Subtitle Safe Area Checker",
+  "description": "The terms for using Subtitle Safe Area Checker: acceptable use, no guarantee that captions stay visible, limits on liability, cancelling a plan and no affiliation with the platforms named.",
+  "h1": "Subtitle Safe Area Checker terms",
+  "heroText": "By using Subtitle Safe Area Checker you agree to these terms. They apply to the free checker and to every paid plan.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Acceptable use",
+      "body": "Use the checker on subtitle files you are allowed to open. Do not try to disrupt the site, bypass plan limits or resell access to your account. Plans are for the account that bought them."
+    },
+    {
+      "id": "warranty",
+      "title": "What is and is not promised",
+      "body": "The checker reports overlaps between your captions and estimated safe margins. Platform interfaces change and margins are estimates, so a clean result is not a promise that every caption will be visible on every device. The service is provided as is."
+    },
+    {
+      "id": "liability-termination",
+      "title": "Liability and ending the service",
+      "body": "To the extent the law allows, this site is not liable for losses from acting on a check, such as a video that needs reposting. You can stop using the site at any time and cancel a plan from your account, keeping it to the end of the paid period. This site may suspend an account that breaks these terms."
+    },
+    {
+      "id": "independence",
+      "title": "Independent site",
+      "body": "Subtitle Safe Area Checker is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by TikTok, Meta, Instagram, YouTube or CapCut. Questions go through the [contact](/contact/) page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Subtitle Safe Area Checker",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}
