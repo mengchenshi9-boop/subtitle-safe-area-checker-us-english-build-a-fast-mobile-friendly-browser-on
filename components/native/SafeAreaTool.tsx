@@ -167,7 +167,7 @@ export function SafeAreaTool({ t, language }: { t: UiStrings; language: string }
               {(result ? result.zones : ZONES[platform]).map((z) => <rect key={z.id} className="ssac-zone" x={z.x} y={z.y} width={z.w} height={z.h} />)}
               {result ? result.rows.slice(0, 60).map((row) => <rect key={row.cue.index} className={"ssac-box" + (row.fix.text === "none" ? "" : " is-covered")} x={row.box.x} y={row.box.y} width={row.box.w} height={row.box.h} />) : null}
             </svg>
-            <div className="ssac-out" data-tool-output="report" data-state={result ? "result" : "idle"} aria-live="polite">
+            <div className="ssac-out" data-tool-output="report" data-state={status === "error" ? "error" : result ? "result" : "idle"} aria-live="polite">
               {result ? <p className="ssac-summary">{summary}</p> : <p className="ssac-legend">{formatMessage(t.legendZones, { platform: platformName(platform) })}.</p>}
             </div>
           </div>

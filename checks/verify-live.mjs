@@ -48,7 +48,7 @@ function watch(page) {
 }
 
 async function outText(page) {
-  const out = page.locator("[data-tool-output]");
+  const out = page.locator("[data-operation=\"tool-spec\"]");
   await out.waitFor({ state: "attached" });
   return (await out.innerText()).replace(/\s+/g, " ");
 }
@@ -66,7 +66,7 @@ async function runTool(page, tag) {
   let text = await outText(page);
   note(tag + " file → result", /2 covered of 2 cues on TikTok at Bottom/.test(text) && /move left 32 px/i.test(text), text.slice(0, 110));
 
-  const settle = (re) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector("[data-tool-output]")?.textContent ?? ""), re.source, { timeout: 10000 }).then(() => true).catch(() => false);
+  const settle = (re) => page.waitForFunction((src) => new RegExp(src).test(document.querySelector("[data-operation=\"tool-spec\"]")?.textContent ?? ""), re.source, { timeout: 10000 }).then(() => true).catch(() => false);
   await page.locator("#ssacp").selectOption("reels");
   note(tag + " reels bottom → move up 50", await settle(/move up 50 px/) && /2 covered of 2 cues on Instagram Reels at Bottom/.test(await outText(page)), (await outText(page)).slice(0, 110));
   await page.locator("#ssacpos").selectOption("top");
@@ -114,7 +114,7 @@ async function runTool(page, tag) {
   await start.click().catch(() => {});
   await page.waitForFunction(() => /could not|no cues|unreadable|not a|invalid/i.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {});
   const capText = (await page.locator("[data-capability]").innerText()).replace(/\s+/g, " ");
-  note(`${tag} invalid file message`, await page.evaluate(() => { const o = document.querySelector("[data-tool-output]"); return o?.getAttribute("data-state") === "error" && !!document.querySelector('[role="alert"]'); }), capText.slice(0, 110));
+  note(`${tag} invalid file message`, await page.evaluate(() => { const o = document.querySelector("[data-operation=\"tool-spec\"]"); return o?.getAttribute("data-state") === "error" && !!document.querySelector('[role="alert"]'); }), capText.slice(0, 110));
 }
 
 async function geometry(page, tag) {

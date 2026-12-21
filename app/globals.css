@@ -271,3 +271,14 @@ a, summary, button { cursor: pointer; }
 .ss-tool .ssac-zone { fill: #FF3B30; fill-opacity: .55; stroke: #B42318; stroke-width: 6; }
 .ss-tool .ssac-summary { font-variant-numeric: normal; word-spacing: -0.05em; }
 @media (max-width: 900px) { .ss-tool .ssac-out-wrap .ssac-frame { width: min(100%, 170px); align-self: center; } }
+
+/* Long file names and error text never widen the tool (1024px overflow after an invalid file). */
+.ss-tool, .ss-tool * { min-width: 0; }
+.ss-tool .ssac-file-name, .ss-tool [role="alert"], .ss-tool [data-tool-output], .ss-tool p { overflow-wrap: anywhere; word-break: normal; }
+
+/* First screen: the loop closes inside 1440x900 and 390x844 */
+@media (min-width: 901px) { .ss-tool .ssac-out-wrap .ssac-frame { width: 235px; max-width: 235px; } }
+@media (max-width: 900px) {
+  .ss-tool .ssac-out-wrap:not(:has([data-state="result"])) .ssac-frame-wrap { display: none; }
+  .ss-tool .ssac-out-wrap:not(:has([data-state="result"])) .ssac-frame { display: none; }
+}
