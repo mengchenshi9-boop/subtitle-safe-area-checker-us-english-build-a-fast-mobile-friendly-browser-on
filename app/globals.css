@@ -301,4 +301,8 @@ a, summary, button { cursor: pointer; }
   .ss-tool .ssac-out { flex: 1 1 auto; width: 100%; }
 }
 
-.ss-head > p, .ss-lead, .ss-band.article-head > .ss-container > p, .ss-faq-answer > p, .ss-flow > p { max-width: 70ch; }
+/* Reading measure for every page's lead and body copy: the kit's lead width (880px at 18px is about 49
+   characters a line, inside the 45-75 a reader scans well); the earlier 70ch was about 39. */
+.ss-head > p, .ss-lead, .ss-band.article-head > .ss-container > p, .ss-faq-answer > p, .ss-flow > p { max-width: var(--ss-lead); }
+/* A page's display title (h1.text-display) sits one step above the section titles: step-5, 55px over 18px copy. */
+main h1.text-display { font-size: var(--step-5); }
