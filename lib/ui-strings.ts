@@ -38,6 +38,7 @@ const primary = {
   copied: "Copied to the clipboard",
   copyFailed: "Could not copy. Select the table and copy it by hand.",
   feedbackInvite: "Did this check help? Tell us on the contact page.",
+  downloadSrt: "Download corrected SRT",
   downloadText: "Download fix text",
   downloadPng: "Download PNG overlay",
   frameAlt: "A 1080 by 1920 phone frame with {platform}'s blocked zones shaded and each covered caption drawn where it sits",

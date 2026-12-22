@@ -55,6 +55,198 @@
       ]
     },
     {
+      "id": "convert-to-srt",
+      "title": "WebVTT and ASS to SRT: steps and one real example",
+      "body": "This [free safe zone checker](#checker) reads SubRip files only. WebVTT (.vtt) from YouTube and ASS (.ass) from subtitle editors carry timing in a different shape, so convert them to SRT first. The SRT safe zone checker then reads every cue in the tab and nothing is uploaded.",
+      "steps": [
+        {
+          "title": "Step 1: open a terminal",
+          "body": "FFmpeg converts both formats in one command. Run it on Windows, macOS or Linux, in the folder that holds the file."
+        },
+        {
+          "title": "Step 2: run the conversion",
+          "body": "ffmpeg -i captions.vtt captions.srt for WebVTT, or ffmpeg -i captions.ass captions.srt for ASS. Keep the same file name so you know which video it belongs to."
+        },
+        {
+          "title": "Step 3: check the first cue",
+          "body": "Open the new .srt and confirm it starts with a cue number, a time line with commas, then the text."
+        },
+        {
+          "title": "Step 4: drop it on the checker",
+          "body": "Choose the file above, pick the platform and press Check. The [caption safe zone](#read-results) table lists every covered cue."
+        }
+      ],
+      "example": {
+        "head": [
+          "Format",
+          "The same first cue, written as"
+        ],
+        "rows": [
+          [
+            "WebVTT (.vtt)",
+            "WEBVTT / 00:00:01.000 --> 00:00:04.000 / How to pack a tent in five minutes"
+          ],
+          [
+            "ASS (.ass)",
+            "Dialogue: 0,0:00:01.00,0:00:04.00,Default,,0,0,0,,How to pack a tent in five minutes"
+          ],
+          [
+            "SubRip (.srt) after conversion",
+            "1 / 00:00:01,000 --> 00:00:04,000 / How to pack a tent in five minutes"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "read-results",
+      "title": "Read the result: covered captions and pixels to move",
+      "body": "After a check, the table under the frame lists only the cues that are covered. Each row says which caption is hit, which interface sits on top of it, and the exact shift that clears it, so you fix the file instead of guessing.",
+      "example": {
+        "head": [
+          "Column",
+          "What it says",
+          "How to read the example"
+        ],
+        "rows": [
+          [
+            "Time",
+            "When the cue is on screen",
+            "00:00:31,200 → 00:00:34,000: watch the video there to see the covered caption."
+          ],
+          [
+            "Cue",
+            "The cue's number in the file",
+            "Cue 12: the twelfth block in your SRT."
+          ],
+          [
+            "Covered by",
+            "The zone the caption box crosses",
+            "Caption bar: the app's own strip overlaps your text."
+          ],
+          [
+            "Fix",
+            "A direction and a whole-pixel distance",
+            "Move up 50 px: raise that cue's box by 50 pixels and it sits clear."
+          ]
+        ]
+      },
+      "items": [
+        {
+          "title": "Side moves",
+          "body": "Move left or right clears the column of like, comment and share buttons. A wide caption box has little room to the sides, so a vertical move is suggested more often."
+        },
+        {
+          "title": "No clear spot",
+          "body": "When no shift clears the zones, the row says so. Split the cue into two shorter ones or pick a smaller caption size and check again."
+        },
+        {
+          "title": "An empty table",
+          "body": "Every caption sits clear on the platform you picked. Switch the platform to test the same file elsewhere."
+        }
+      ]
+    },
+    {
+      "id": "export-fixed-srt",
+      "title": "Write the fixes back to SRT: the export steps",
+      "body": "The checker exports a corrected copy of your file. Every covered cue keeps its number and timing and gains a SubRip position tag that pins it to the suggested spot; cues that were clear are written unchanged.",
+      "steps": [
+        {
+          "title": "Step 1: run a check",
+          "body": "Drop the SRT in at the top of the page, choose the platform, position and caption size, and press Check. The download button turns on once a result exists."
+        },
+        {
+          "title": "Step 2: press Download corrected SRT",
+          "body": "The file is named after your upload with -safe added, for example captions-safe.srt. Your original file is not changed."
+        },
+        {
+          "title": "Step 3: read the tags",
+          "body": "A covered cue starts with a tag such as the one below: the point its caption box is pinned to, in pixels on the 1080 x 1920 frame."
+        },
+        {
+          "title": "Step 4: use the file",
+          "body": "Load it in a player or editor that honours SubRip position tags (VLC, mpv, FFmpeg's subtitles filter), burn it in or ship it as a sidecar, then watch the video once in the app."
+        }
+      ],
+      "code": "{\\an8}{\\pos(540,1150)}How to pack a tent in five minutes"
+    },
+    {
+      "id": "platforms",
+      "title": "TikTok, Reels and Shorts: the safe zone differences and where to check",
+      "body": "The apps share the same vertical frame but do not put their buttons in the same place. A caption that clears the [TikTok safe zone checker](#checker) can sit under the icon column on Reels or Shorts. Check the file on every platform you post to.",
+      "example": {
+        "head": [
+          "Platform",
+          "What covers a caption",
+          "Where to check"
+        ],
+        "rows": [
+          [
+            "TikTok",
+            "Caption text and action buttons low in the frame",
+            "Pick TikTok above; in the app, the upload preview."
+          ],
+          [
+            "Instagram Reels",
+            "A bottom toolbar and a right-hand icon column",
+            "Pick Instagram Reels above; the Reels preview before publishing."
+          ],
+          [
+            "YouTube Shorts",
+            "A bottom bar and a right-hand action column",
+            "Pick YouTube Shorts above; the Shorts preview in the YouTube app."
+          ],
+          [
+            "Instagram Stories",
+            "Top progress bar, reply bar and stickers",
+            "Pick Instagram Stories above; the Story preview."
+          ]
+        ]
+      },
+      "items": [
+        {
+          "title": "TikTok safe zone checker",
+          "body": "TikTok draws its caption and the like, comment and share buttons over the lower part of the frame. The checker shades them so a bottom caption shows the overlap at a glance."
+        },
+        {
+          "title": "Reels safe zone checker",
+          "body": "Reels keeps a toolbar along the bottom and a column of icons on the right. The Reels safe zone checker tests your caption box against both."
+        },
+        {
+          "title": "YouTube Shorts safe zone checker",
+          "body": "Shorts draws its action column on the right with title and music bars at the bottom left. The YouTube Shorts safe zone checker shows whether a centred caption clears them."
+        },
+        {
+          "title": "Instagram Stories",
+          "body": "Stories adds a progress bar at the top and a reply bar along the bottom, so top-positioned captions are covered most often here."
+        }
+      ]
+    },
+    {
+      "id": "how-measured",
+      "title": "How these zones were measured",
+      "body": "The shaded zones are drawn from each app's screen on a 1080 x 1920 frame and re-checked against the live app. When an app moves its buttons, the overlay is corrected and the check date moves. The [methodology page](/guides/safe-zone-checker-methodology/) lists what was measured, with what, and how a report from you is verified.",
+      "example": {
+        "head": [
+          "What is measured",
+          "How"
+        ],
+        "rows": [
+          [
+            "Caption box",
+            "864 px wide, centred, about 1.3 times the font size high per line"
+          ],
+          [
+            "Covered zones",
+            "Each app's bars, buttons and columns at 1080 x 1920"
+          ],
+          [
+            "A fix",
+            "The smallest whole-pixel shift that takes the box clear"
+          ]
+        ]
+      }
+    },
+    {
       "id": "start",
       "title": "Check before you post",
       "body": "Run the file here, read the flagged cues and download the fixed SRT before the video leaves your phone. The check is free and needs no account."

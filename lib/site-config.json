@@ -1088,6 +1088,7 @@
     }
   ],
   "footerNote": "Subtitle Safe Area Checker is an independent site run by its owner and is not affiliated with TikTok, Meta or YouTube. Platform margins other than TikTok's published guidance are estimates; check one real frame before you post.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1095,7 +1096,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ZJS8H0GKTX"
   },

@@ -9,7 +9,13 @@ import { inline } from "@/components/Layout";
 import { ZONES, PLATFORM_IDS, zoneLabel } from "@/lib/srt-safe-area";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-type Block = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[]; steps?: { title?: string; body?: string }[] };
+type Block = {
+  id: string; title: string; body?: string;
+  items?: { title?: string; body?: string }[];
+  steps?: { title?: string; body?: string }[];
+  example?: { head: string[]; rows: string[][] };
+  code?: string;
+};
 
 /** Four phone frames with the platforms' covered zones, drawn from the engine's own ZONES table, with a caption box where a 40 px two-line bottom caption sits. */
 function ZoneDiagram() {
@@ -29,6 +35,18 @@ function ZoneDiagram() {
   );
 }
 
+/** A small table built from the content file; the layout wraps it in its own scrolling frame. */
+function Example({ table }: { table: NonNullable<Block["example"]> }) {
+  return (
+    <table className="za-table">
+      <thead><tr>{table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+      <tbody>
+        {table.rows.map((r) => <tr key={r[0]}>{r.map((cell, i) => i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}
+      </tbody>
+    </table>
+  );
+}
+
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as Block[];
@@ -43,18 +61,23 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <SafeAreaTool t={t} language={config.language || "en"} />
         </HeroTool>
         {sections.map((s) => {
+          const table = s.example ? <Example table={s.example} /> : null;
+          const code = s.code ? <pre className="za-code"><code>{s.code}</code></pre> : null;
           if (s.steps?.length) {
             return (
-              <Section key={s.id} id={s.id} title={s.title} aside={<ZoneDiagram />}>
+              <Section key={s.id} id={s.id} title={s.title} aside={s.id === "how-it-works" ? <ZoneDiagram /> : undefined} band={s.id !== "how-it-works"}>
                 <Copy text={s.body} />
                 <Points ordered items={s.steps.map((p) => ({ title: p.title, text: p.body }))} />
+                {table}
+                {code}
               </Section>
             );
           }
           if (s.items?.length) {
             return (
-              <Section key={s.id} id={s.id} title={s.title} band>
+              <Section key={s.id} id={s.id} title={s.title} aside={s.id === "limits" ? undefined : s.id === "platforms" ? <ZoneDiagram /> : undefined} band>
                 <Copy text={s.body} />
+                {table}
                 <Points items={s.items.map((i) => ({ title: i.title, text: i.body }))} />
               </Section>
             );

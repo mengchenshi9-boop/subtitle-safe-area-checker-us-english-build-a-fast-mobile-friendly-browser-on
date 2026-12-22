@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, namesList, type UiStrings } from "@/lib/ui-strings";
-import { check, parseSrt, fixParts, ZONES, type Check, type Cue, type Platform, type Position } from "@/lib/srt-safe-area";
+import { check, parseSrt, fixParts, exportFixedSrt, ZONES, type Check, type Cue, type Platform, type Position } from "@/lib/srt-safe-area";
 
 type Status = "idle" | "working" | "result" | "error";
 
@@ -90,6 +90,11 @@ export function SafeAreaTool({ t, language }: { t: UiStrings; language: string }
     );
   }
 
+  function downloadSrt() {
+    if (!result) return;
+    download(new Blob([exportFixedSrt(result)], { type: "application/x-subrip;charset=utf-8" }), `${fileName.replace(/\.srt$/i, "") || "captions"}-safe.srt`);
+  }
+
   function downloadText() {
     if (result) download(new Blob([report(result)], { type: "text/plain;charset=utf-8" }), `${fileName.replace(/\.srt$/i, "") || "captions"}-fix.txt`);
   }
@@ -132,7 +137,7 @@ export function SafeAreaTool({ t, language }: { t: UiStrings; language: string }
       <ToolFrame id="checker" label={t.toolLabel} state={state} error={status === "error" ? "invalid_file" : undefined}
         input={
           <form className="ssac-form" noValidate onSubmit={(e) => { e.preventDefault(); void readFile(fileRef.current?.files?.[0]); }}>
-            <div className="ssac-drop-wrap" onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); onDrop(e); }}>
+            <div className="ssac-drop-wrap" data-primary-upload="" onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); onDrop(e); }}>
             <Dropzone className="ssac-drop" over={over}
               file={<input ref={fileRef} type="file" accept=".srt,text/plain" data-tool-input="ssacf" aria-label={t.chooseFile} onChange={onFile} />}
               choose={t.chooseFile}>
@@ -190,7 +195,8 @@ export function SafeAreaTool({ t, language }: { t: UiStrings; language: string }
             ) : <p>{formatMessage(t.allClear, { platform: platformName(result.platform) })}</p>}
             <div className="ssac-actions">
               <button type="button" className="ss-button ss-button-secondary" onClick={copyList}>{t.copyList}</button>
-              <button type="button" className="ss-button ss-button-secondary" onClick={downloadText}>{t.downloadText}</button>
+              <button type="button" className="ss-button" onClick={downloadSrt} disabled={!result}>{t.downloadSrt}</button>
+              <button type="button" onClick={downloadText}>{t.downloadText}</button>
               <button type="button" className="ss-button ss-button-secondary" onClick={downloadPng}>{t.downloadPng}</button>
               {note ? <p className="ssac-note" role="status">{note}</p> : null}
               <p className="ssac-feedback">

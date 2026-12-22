@@ -315,3 +315,11 @@ a, summary, button { cursor: pointer; }
 .ss-head > p, .ss-lead, .ss-band.article-head > .ss-container > p, .ss-faq-answer > p, .ss-flow > p { max-width: var(--ss-lead); }
 /* A page's display title (h1.text-display) sits one step above the section titles: step-5, 55px over 18px copy. */
 main h1.text-display { font-size: var(--step-5); }
+
+/* Home figures: four platform frames, a compact example table and a cue sample share the tool card's surfaces. */
+.za-diagram { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.za-diagram figure { margin: 0; display: grid; justify-items: center; gap: var(--space-2); font-weight: 600; font-size: var(--text-sm); text-align: center; }
+.za-diagram svg { display: block; width: 100%; max-width: 108px; height: auto; border-radius: 10px; }
+:where(.ss-section, .ss-section *) .za-table { width: 100%; font-size: var(--text-sm); }
+.za-code { margin: 0; padding: var(--space-4); background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; font-size: var(--text-sm); line-height: 1.5; overflow-x: auto; white-space: pre; }
+.ss-section[data-reading] { max-inline-size: 80ch; }

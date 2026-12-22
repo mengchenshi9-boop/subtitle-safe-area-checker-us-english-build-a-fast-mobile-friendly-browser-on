@@ -133,6 +133,8 @@ export type Check = {
   cues: number;
   covered: number;
   rows: CueReport[];
+  /** Every cue in file order, clear ones too: the corrected SRT export is written from these. */
+  allRows: CueReport[];
   zones: Zone[];
 };
 
@@ -145,7 +147,7 @@ export function check(cues: Cue[], platform: Platform, position: Position, fontS
     return { cue, box, zones: hit, fix: hit.length ? suggestFix(box, hit) : { dx: 0, dy: 0, text: "" } };
   });
   const coveredRows = rows.filter((r) => r.zones.length);
-  return { platform, position, fontSize: size, cues: cues.length, covered: coveredRows.length, rows: coveredRows, zones };
+  return { platform, position, fontSize: size, cues: cues.length, covered: coveredRows.length, rows: coveredRows, allRows: rows, zones };
 }
 
 export const zoneLabel = (id: string) => id.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
@@ -161,4 +163,28 @@ export function reportText(check: Check): string {
 export function fixParts(text: string): { dir: "Left" | "Right" | "Up" | "Down"; px: number } | null {
   const m = /^move (left|right|up|down) (\d+) px$/.exec(text);
   return m ? { dir: (m[1][0].toUpperCase() + m[1].slice(1)) as "Left" | "Right" | "Up" | "Down", px: Number(m[2]) } : null;
+}
+
+/**
+ * The corrected SRT: every covered cue keeps its number and timing and gains SubRip override tags
+ * ({\an2}{\pos(x,y)}, the SSA-style tags VLC, mpV, ffmpeg's subtitles filter and players built on libass
+ * read in .srt files) that pin its caption box to the suggested position. Cues that were clear are written
+ * unchanged. `lines` are the cue's original text lines.
+ */
+export function exportFixedSrt(check: Check): string {
+  const lines: string[] = [];
+  check.allRows.forEach((r, i) => {
+    const moved = { x: r.box.x + (r.fix.dx ?? 0), y: r.box.y + (r.fix.dy ?? 0), w: r.box.w, h: r.box.h };
+    const tag = r.zones.length && ((r.fix.dx ?? 0) || (r.fix.dy ?? 0))
+      ? r.fix.dy < 0
+        ? `{\\an8}{\\pos(${Math.round(moved.x + moved.w / 2)},${Math.round(moved.y)})}`
+        : r.fix.dy > 0
+          ? `{\\an2}{\\pos(${Math.round(moved.x + moved.w / 2)},${Math.round(moved.y + moved.h)})}`
+          : r.fix.dx < 0
+            ? `{\\an4}{\\pos(${Math.round(moved.x)},${Math.round(moved.y + moved.h / 2)})}`
+            : `{\\an6}{\\pos(${Math.round(moved.x + moved.w)},${Math.round(moved.y + moved.h / 2)})}`
+      : "";
+    lines.push(String(i + 1), `${r.cue.startText} --> ${r.cue.endText}`, ...(tag ? [`${tag}${r.cue.lines[0]}`, ...r.cue.lines.slice(1)] : r.cue.lines), "");
+  });
+  return lines.join("\n").trimEnd() + "\n";
 }
