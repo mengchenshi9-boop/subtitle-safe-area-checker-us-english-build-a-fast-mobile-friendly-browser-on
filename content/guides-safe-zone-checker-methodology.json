@@ -123,14 +123,9 @@
       ]
     },
     {
-      "id": "privacy-and-scope",
-      "title": "Your file stays yours",
-      "body": "Your subtitle file stays in your browser: nothing is uploaded, and nothing about your video leaves your device. The check tests caption position only. It does not test timing, so a cue that appears at the wrong moment is not flagged, and it does not test wording, so a typo passes. Those jobs belong to your editor; this one belongs to the checker."
-    },
-    {
       "id": "back-to-tool",
       "title": "Check your SRT against these zones",
-      "body": "Drop an .srt file in the checker, pick the platform and caption position your edit uses, and get every covered cue with the pixels to move it. Free, no sign-up."
+      "body": "Drop an .srt file in the checker, pick the platform and caption position your edit uses, and get every covered cue with the pixels to move it. Free, no sign-up, and the file stays in your browser: nothing is uploaded."
     }
   ],
   "faq": [
