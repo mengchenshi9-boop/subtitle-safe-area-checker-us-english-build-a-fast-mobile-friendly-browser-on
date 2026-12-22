@@ -9,7 +9,7 @@ import { inline } from "@/components/Layout";
 type Block = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[]; steps?: { title?: string; body?: string }[] };
 
 /** A page whose sections are reading blocks: heading, prose, optional points; one closing action back to the tool. */
-export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "Check my captions", extra, closing }: NativeRouteProps & { lead?: string; faqTitle?: string; closingLabel?: string; extra?: ReactNode; closing?: ReactNode }) {
+export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "Check my captions", extra, closing, figures }: NativeRouteProps & { lead?: string; faqTitle?: string; closingLabel?: string; extra?: ReactNode; closing?: ReactNode; /** A figure or table placed inside the section whose id is the key. */ figures?: Record<string, ReactNode> }) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as Block[];
   const closingAction = closing ?? <ClosingToTool label={closingLabel} />;
@@ -30,6 +30,7 @@ export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "C
           <Section key={s.id} id={s.id} title={s.title} band={i % 2 === 1}>
             <Copy text={s.body} />
             {s.items?.length ? <Points items={s.items.map((it) => ({ title: it.title, text: it.body }))} /> : null}
+            {figures?.[s.id]}
           </Section>
         ))}
         <PageFaq content={content} title={faqTitle} />
