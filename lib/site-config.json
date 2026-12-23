@@ -232,6 +232,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-23",
       "canonical": "/about/"
+    },
+    {
+      "path": "/guides/safe-zone-update-recheck/",
+      "contentKey": "guides-safe-zone-update-recheck",
+      "role": "guide",
+      "title": "Safe Zone Update: When Did the Safe Zone Change? | Guide",
+      "description": "An app update moved the buttons or progress bar. Learn when the safe zone changed, whether your last caption export needs a recheck, and how to recheck your SRT.",
+      "index": true,
+      "navLabel": "Safe zone updates",
+      "lastModified": "2026-12-23",
+      "canonical": "/guides/safe-zone-update-recheck/"
     }
   ],
   "nav": [
@@ -246,6 +257,10 @@
     {
       "label": "Methodology",
       "href": "/guides/safe-zone-checker-methodology/"
+    },
+    {
+      "label": "Safe zone updates",
+      "href": "/guides/safe-zone-update-recheck/"
     },
     {
       "label": "About",

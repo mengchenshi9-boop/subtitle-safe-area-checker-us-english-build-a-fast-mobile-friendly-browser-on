@@ -1,0 +1,143 @@
+{
+  "title": "Safe Zone Update: When Did the Safe Zone Change? | Guide",
+  "description": "An app update moved the buttons or progress bar. Learn when the safe zone changed, whether your last caption export needs a recheck, and how to recheck your SRT.",
+  "h1": "Did the safe zone change? How to recheck captions after an app update",
+  "heroText": "Yes, the safe zone changes whenever a platform moves anything that covers your video. If an app update shifted the buttons, the progress bar or the account bar, the covered zones moved with them, and a caption export checked before that update was right for the old interface, not the new one. This guide shows which parts of an app update move the safe zone, how to tell whether your last export needs a recheck, and how to run the same SRT through the current zones on the [subtitle safe area checker](/).",
+  "ctas": [
+    {
+      "label": "Recheck your SRT now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "when-the-safe-zone-changes",
+      "title": "The short answer: any moved overlay means a changed safe zone",
+      "body": "A safe zone is simply the part of the frame left over after everything the app draws on top of your video. So the rule is absolute: if any covering element on the platform's interface moved or resized, the safe zone changed. A button that slid higher, a progress bar that got thicker, a caption bar that now wraps to a second line, an account handle that moved from the left edge to the bottom: each one redraws the boundary. Your video did not change, but the frame it plays in did, which is why an export that passed last month can fail today without you having touched a single subtitle.",
+      "items": [
+        {
+          "title": "What counts as a covering element",
+          "body": "Anything the app renders over the video: the action column with like, comment and share buttons, the caption and reply area, the sound or scroll element, the top bar with search and inbox, and the account bar. If you can see it on screen while the video plays, it takes space out of the safe zone."
+        },
+        {
+          "title": "What does not change it",
+          "body": "Changes behind the scenes, like a new editing menu, a reorganised profile tab or a settings page, never touch the playback frame. Only what appears over the video during playback matters."
+        }
+      ]
+    },
+    {
+      "id": "what-an-update-moves",
+      "title": "Which parts of an app update move the safe zone",
+      "body": "App updates change the safe zone in two ways: by moving an element's position, and by changing its size. Both change the rectangle the checker shades in its overlay, because the overlay is nothing more than the measured position and size of each covering element on the 1080 x 1920 frame. Knowing which kind of change happened tells you how much of your old result survives.",
+      "items": [
+        {
+          "title": "Position shifts",
+          "body": "A button column that sits ten pixels further in from the edge, or a caption bar that starts higher on the frame, takes space the old zone did not. Cues near that edge that were clear can now be covered, even though your caption box has not moved at all."
+        },
+        {
+          "title": "Size changes",
+          "body": "A progress bar that grows taller, or a caption area that now wraps to two lines, extends the covered rectangle. Size changes are the sneakiest, because the element still looks like it is in the same place when you glance at the app."
+        },
+        {
+          "title": "Elements added or removed",
+          "body": "A new sticker tray or a redesigned share sheet adds a zone that did not exist in your last check. An element that disappears frees space: a cue that was flagged before may now pass without any change to the subtitle."
+        }
+      ]
+    },
+    {
+      "id": "is-your-old-export-still-valid",
+      "title": "How to tell whether your last export needs a recheck",
+      "body": "Compare two dates: the measurement date of the current safe zone, and the date you made your last export or check. The safe zone table on this site carries its own confirmation date, published on the [methodology page](/guides/safe-zone-checker-methodology/). If your export predates the most recent platform redesign, its fixes were computed against zones that no longer match the live app, and the file needs a fresh check. If your export is newer than the last confirmed measurement and you have not seen the app change on your own phone since, the old result still stands.",
+      "items": [
+        {
+          "title": "Export older than the last redesign",
+          "body": "Recheck it. The moves in the old list were measured against zones that have since moved, so a \"move up 50 px\" may now be too little, or more than needed."
+        },
+        {
+          "title": "Export newer than the last measurement",
+          "body": "Keep it. The zones it was checked against are the ones the checker still uses, so a rerun would produce the same list."
+        },
+        {
+          "title": "Not sure when the app changed",
+          "body": "Open the app and play a video. If the buttons or bars sit where you remember them from your last export, the zones have not moved. If anything looks different, treat the export as stale and recheck."
+        }
+      ]
+    },
+    {
+      "id": "recheck-your-srt",
+      "title": "Recheck your SRT against the current safe zone, step by step",
+      "body": "The recheck uses the same file you already have; nothing about the SRT changes, only the zones it is measured against. Here is the whole run, with a worked example from the checker's own output.",
+      "items": [
+        {
+          "title": "Step 1: import the same SRT",
+          "body": "Open the checker on the home page and drop in the exact SRT file you exported before, or paste its text. Because the file never leaves your device, the copy on your computer is all you need; there is no stored project to look for."
+        },
+        {
+          "title": "Step 2: select the platform",
+          "body": "Pick the platform you are publishing to. The frame is identical across apps; only the interface placed on top changes, so the same cue can pass on one app and be covered on another. Recheck each platform you publish to separately."
+        },
+        {
+          "title": "Step 3: read the new out-of-bounds list",
+          "body": "The checker draws each cue in the caption box on a 1080 x 1920 frame and compares it with the current zones. In a worked run, a file that passed before the update came back with cue 14 flagged: it enters the caption bar that now starts higher on the frame. The list names the cue by timecode, the zone it enters, and the move: \"move up 50 px\"."
+        },
+        {
+          "title": "Step 4: apply the new fixes, not the old ones",
+          "body": "Copy the fresh pixel moves from the list, or download the corrected SRT. Do not stack the old moves on top of the new: apply the new list to your original subtitle positions."
+        },
+        {
+          "title": "A likely mistake: mismatched preset",
+          "body": "If a flagged cue looks fine on your screen, check the caption preset before blaming the zones. The checker assumes one box width, position and font size for the whole file; set them to match your edit. The method page explains how the box is drawn."
+        }
+      ]
+    },
+    {
+      "id": "which-fixes-to-redo",
+      "title": "After the safe zone moves, which fixes have to be redone",
+      "body": "Every move in an out-of-bounds list is a direction and a pixel count measured against the zones of the day. When the zones move, both parts can change: a cue that needed to go up 50 px against the old caption bar may need 80 px against the new one, or it may clear entirely. There is no partial carry-over; the new list replaces the old one for the whole file.",
+      "items": [
+        {
+          "title": "Cues near the element that moved",
+          "body": "These are the ones to expect changes on. If the caption bar grew taller, expect larger upward moves for cues at the bottom; if the action column shifted inward, expect cues near that edge to appear on the list for the first time."
+        },
+        {
+          "title": "Cues far from any change",
+          "body": "A cue well inside the frame was clear against both the old and the new zones. It will not appear on either list, and it needs nothing."
+        },
+        {
+          "title": "Previously flagged cues",
+          "body": "Check them first in the new run. A cue you already moved per the old list may still be flagged if the zone grew past its new position; the new list gives the corrected move from your original position."
+        }
+      ]
+    },
+    {
+      "id": "zone-sources-and-dates",
+      "title": "Where the current safe zones come from, and when they were measured",
+      "body": "The zones the checker uses are not guesses: each one is a rectangle drawn at the measured position of a named part of the live app's interface, and the whole table carries a confirmation date. The official source for each platform's margins and the date it was last verified are kept in one place, the [methodology page](/guides/safe-zone-checker-methodology/), which also documents how a re-measurement is done after a redesign. For who runs the site and how the table is maintained, see the [about page](/about/).",
+      "items": [
+        {
+          "title": "The date is the handle you need",
+          "body": "One date governs the whole table: the zone table, the overlay and the fix calculations all read the same values, so when a redesign is measured, one correction reaches every result and the published date changes with it."
+        },
+        {
+          "title": "If the real app differs from the overlay",
+          "body": "The methodology page describes how to report a mismatch you see on your own device. Each report is checked against the live app, and a confirmed one corrects the zones for every user."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I know the safe zone changed?",
+      "answer": "Watch the app, not the release notes. If any button, bar, handle or caption area over the video sits in a different place or at a different size than when you last exported, the safe zone changed. The measurement date on the methodology page tells you when this site's zones were last confirmed against the live apps."
+    },
+    {
+      "question": "How often should I recheck captions after an app update?",
+      "answer": "Recheck once per update that visibly moves something over the video, and otherwise whenever you publish to a platform you have not checked recently. If nothing on the playback screen has moved since your last check, the old result still holds."
+    },
+    {
+      "question": "Are the checker's results guaranteed by the platforms?",
+      "answer": "No. The results are measured suggestions, not an official guarantee from any platform, and platform names are used only to describe the interfaces. Always confirm against the platform's own live interface on your phone before publishing."
+    }
+  ]
+}

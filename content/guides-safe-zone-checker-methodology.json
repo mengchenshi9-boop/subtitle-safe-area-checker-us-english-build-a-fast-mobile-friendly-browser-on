@@ -71,7 +71,7 @@
     {
       "id": "how-a-frame-is-tested",
       "title": "Last update date, and how zones are re-checked after an app redesign",
-      "body": "The zone table was last confirmed on 2026-12-21. That is the date to read against the age of your video: an app can move a button the week after, and the overlay will not know until it is measured again. The steps below are how each re-check is done, and what happens when a visitor reports that the real interface differs.",
+      "body": "The zone table was last confirmed on 2026-12-21. That is the date to read against the age of your video: an app can move a button the week after, and the overlay will not know until it is measured again. The steps below are how each re-check is done, and what happens when a visitor reports that the real interface differs. To recheck captions you exported before a redesign, follow [Did the safe zone change? How to recheck captions after an app update](/guides/safe-zone-update-recheck/).",
       "items": [
         {
           "title": "Step 1: capture the live app",

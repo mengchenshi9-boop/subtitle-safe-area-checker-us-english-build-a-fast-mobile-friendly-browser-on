@@ -13,6 +13,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import GuideMethodologyPage from "./GuideMethodologyPage";
 import AboutPage from "./AboutPage";
+import GuideUpdateRecheckPage from "./GuideUpdateRecheckPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/guides/safe-zone-checker-methodology/": GuideMethodologyPage,
   "/about/": AboutPage,
+  "/guides/safe-zone-update-recheck/": GuideUpdateRecheckPage,
 };
 

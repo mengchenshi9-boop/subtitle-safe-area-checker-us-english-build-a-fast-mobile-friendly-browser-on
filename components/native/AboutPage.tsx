@@ -15,6 +15,7 @@ export default function AboutPage(props: NativeRouteProps) {
       closing={
         <>
           <Link className="ss-button ss-button-primary" href="/guides/safe-zone-checker-methodology/">Read the methodology</Link>
+          <Link className="ss-button ss-button-secondary" href="/guides/safe-zone-update-recheck/">Safe zone updates: recheck after an app update</Link>
           <Link className="ss-button ss-button-secondary" href="/">Check your SRT</Link>
         </>
       }
