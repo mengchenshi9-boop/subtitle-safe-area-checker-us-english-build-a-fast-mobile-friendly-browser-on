@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Copy, ClosingToTool, PageFaq } from "@/components/site/Copy";
@@ -9,7 +10,7 @@ import { inline } from "@/components/Layout";
 type Block = { id: string; title: string; body?: string; items?: { title?: string; body?: string }[]; steps?: { title?: string; body?: string }[] };
 
 /** A page whose sections are reading blocks: heading, prose, optional points; one closing action back to the tool. */
-export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "Check my captions", extra, closing, figures }: NativeRouteProps & { lead?: string; faqTitle?: string; closingLabel?: string; extra?: ReactNode; closing?: ReactNode; /** A figure or table placed inside the section whose id is the key. */ figures?: Record<string, ReactNode> }) {
+export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "Check my captions", extra, closing, figures, actions }: NativeRouteProps & { lead?: string; faqTitle?: string; closingLabel?: string; extra?: ReactNode; closing?: ReactNode; /** A figure or table placed inside the section whose id is the key. */ figures?: Record<string, ReactNode>; /** The page's own call-to-action buttons, under its lead. */ actions?: { label: string; href: string; primary?: boolean }[] }) {
   const t = uiStringsFor(config.language || "en");
   const sections = (content.sections ?? []) as Block[];
   const closingAction = closing ?? <ClosingToTool label={closingLabel} />;
@@ -23,6 +24,13 @@ export function ArticlePage({ content, config, lead, faqTitle, closingLabel = "C
           <div className="ss-container">
             <h1>{content.h1}</h1>
             <Copy text={lead ?? content.heroText} />
+            {actions?.length ? (
+              <div className="ss-closing-action">
+                {actions.map((a) => (
+                  <Link key={a.href} className={`ss-button ${a.primary ? "ss-button-primary" : "ss-button-secondary"}`} href={a.href}>{a.label}</Link>
+                ))}
+              </div>
+            ) : null}
           </div>
         </header>
         {extra}

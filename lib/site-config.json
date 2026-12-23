@@ -221,6 +221,17 @@
       "navLabel": "Methodology",
       "lastModified": "2026-12-21",
       "canonical": "/guides/safe-zone-checker-methodology/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About the Subtitle Safe Area Checker: Who Makes It and How",
+      "description": "Who built this subtitle safe area checker, where its safe zone numbers come from, when they were last checked, and what it can and cannot do before you trust it.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-23",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -235,6 +246,10 @@
     {
       "label": "Methodology",
       "href": "/guides/safe-zone-checker-methodology/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],

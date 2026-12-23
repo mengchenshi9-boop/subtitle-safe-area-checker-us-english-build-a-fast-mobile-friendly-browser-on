@@ -1,0 +1,78 @@
+{
+  "title": "About the Subtitle Safe Area Checker: Who Makes It and How",
+  "description": "Who built this subtitle safe area checker, where its safe zone numbers come from, when they were last checked, and what it can and cannot do before you trust it.",
+  "h1": "About the Subtitle Safe Area Checker",
+  "heroText": "This is a browser-based pre-publish checker for creators and small agencies who post vertical shorts with their own SRT file and want to know, before hitting publish, which captions will be covered by the platform's buttons and bars, and by how many pixels to move them. This page is the short, honest account of who runs it, how the safe zone checker works, where its numbers come from, and what happens to your files. If you already trust it, the [checker itself](/) is on the home page.",
+  "ctas": [
+    {
+      "label": "Check your SRT now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the methodology",
+      "href": "/guides/safe-zone-checker-methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-is",
+      "title": "What this is, and who it is for",
+      "body": "The checker exists for one moment: your vertical video is cut, your subtitles are exported as an SRT, and you are about to post to TikTok, Reels or Shorts. You import the file, pick the platform, and in a few seconds you get a full-film list of the cues that sit inside a covered zone, each with the pixel move that clears it. It was built for weekly vertical-video creators and the small agencies that publish for them, people who post often enough that discovering a covered caption after publishing, deleting and re-uploading is a real cost. If you are asking how the subtitle safe area checker works before you rely on it, the rest of this page answers that."
+    },
+    {
+      "id": "what-it-can-do",
+      "title": "What it can and cannot do",
+      "body": "The honest scope, so you know what to expect from a result.",
+      "items": [
+        {
+          "title": "It checks position, one platform at a time",
+          "body": "Each run compares your caption positions against the safe zones of the single platform you selected. The same SRT can pass on one app and fail on another, so run one check per platform you publish to."
+        },
+        {
+          "title": "It reads SubRip files only",
+          "body": "The checker parses SRT. It does not generate subtitles, burn them into video, edit their text, or re-time them. Wording and timing belong to your editor; this tool only judges where the captions sit."
+        },
+        {
+          "title": "The caption box is a preset you confirm",
+          "body": "SRT files carry no coordinates: they record when each cue starts and ends, and what it says, but nothing about position. So the checker draws your cues in a preset caption box that you confirm and adjust to match your edit before trusting the list."
+        }
+      ]
+    },
+    {
+      "id": "where-numbers-come-from",
+      "title": "Where the safe zone numbers come from",
+      "body": "The covered zones are not guesses. Each platform's covered rectangles rest on the sources and check dates published on the [methodology page](/guides/safe-zone-checker-methodology/), which documents how every zone was measured, what a check assumes, and the limits of the method. That page is the single home for those figures: this about page deliberately does not restate them, so the numbers you check against are always the ones in one authoritative place, next to the date they were last confirmed."
+    },
+    {
+      "id": "re-verification",
+      "title": "How margins are re-verified after a platform redesign",
+      "body": "Apps redesign their layouts without notice, and an overlay that was right last month can be wrong after a button moves. The re-check cycle works like this: when a platform's interface changes, each zone is re-measured on the live app in the frame's own pixels, compared with the current table, updated where it moved, and republished with a new date. Every source and every check date lives on the [methodology page](/guides/safe-zone-checker-methodology/), so the age of the numbers is always visible to you. If a real interface on your device covers an area the overlay shows as clear, report it through the [contact page](/contact/); each report is verified against the live app, and a confirmed mismatch corrects the overlay for everyone."
+    },
+    {
+      "id": "privacy",
+      "title": "Your files and privacy",
+      "body": "Your subtitle and video bytes stay in your browser and are not uploaded: the check runs entirely on your device. No account is needed to run a check. The full details are in the [privacy policy](/privacy/), which this page does not contradict."
+    },
+    {
+      "id": "what-is-missing",
+      "title": "What is still missing, and what comes next",
+      "body": "Some limits are worth stating plainly. On some platforms, the margins are estimated rather than verified against the live app, and the methodology page marks which is which. The checker handles one platform per check, so comparing the same video across apps means running it again. And because SRT carries no position data, every result depends on the caption box preset matching your edit. Next up are tighter verification of the estimated zones as each app is re-measured, and broader coverage of the formats creators export. No claim here is that this tool is the best or the only one; it is a focused checker that does one job in the open, with its sources published."
+    },
+    {
+      "id": "closing",
+      "title": "Check your SRT before you publish",
+      "body": "You now know who is behind this checker, where its numbers come from, and what it will and will not do. The fastest way to judge it is to use it: import your SRT on the [home page tool](/), pick your platform, and read the list before you post."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does the subtitle safe area checker work?",
+      "answer": "It parses your SRT, draws each cue in a caption box preset on a vertical frame, and compares that box with the covered zones of the platform you selected. Any cue that overlaps a zone is listed with the smallest whole-pixel move that clears it."
+    },
+    {
+      "question": "Who runs the safe zone checker?",
+      "answer": "A small independent operator who maintains the zone table by re-measuring each platform's live interface and publishes every source and check date on the methodology page, and can be reached through the contact page."
+    }
+  ]
+}

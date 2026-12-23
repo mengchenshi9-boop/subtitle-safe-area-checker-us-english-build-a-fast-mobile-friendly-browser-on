@@ -52,7 +52,7 @@
     {
       "id": "how-zones-were-derived",
       "title": "The measured positions and where they come from: TikTok, Reels, Shorts, Story",
-      "body": "The covered zones are not guesses. Each one was drawn at measured positions of the live app's buttons, handles and captions, in the frame's own pixels. The table below is the same zone table the checker shades in its overlay: these safe zone measurements are the whole method, with nothing rounded for display. The frames show each platform's zones at one twelfth size, with the default bottom caption box outlined.",
+      "body": "The covered zones are not guesses. Each one was drawn at measured positions of the live app's buttons, handles and captions, in the frame's own pixels. The table below is the same zone table the checker shades in its overlay: these safe zone measurements are the whole method, with nothing rounded for display. The frames show each platform's zones at one twelfth size, with the default bottom caption box outlined. Who runs the checker, and how this table is kept current, is on the [about page](/about/).",
       "items": [
         {
           "title": "Source",
