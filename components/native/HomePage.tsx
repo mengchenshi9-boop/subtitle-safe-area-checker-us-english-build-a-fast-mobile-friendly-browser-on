@@ -84,11 +84,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           }
           return (
             <section key={s.id}>
-              <PageFaq content={content} />
               <Closing id={s.id} title={s.title} line={inline(s.body ?? "")} action={closingAction} />
             </section>
           );
         })}
+        <PageFaq content={content} />
       </div>
       <SiteFooter config={config} />
     </div>
