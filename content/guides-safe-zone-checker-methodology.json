@@ -98,7 +98,7 @@
     {
       "id": "limits",
       "title": "What the checker does not test: timing, wording and player style differences",
-      "body": "The overlays are measured, not guaranteed. Three things can shift real zones away from them, and none of them is visible in an SRT file. Each check covers one platform at a time, and every suggested move is a suggestion to verify once: preview the fixed video on your own phone before you publish. The method tells you where the interface was, on the devices measured, on the date above; a ten-second look at your phone closes the gap.",
+      "body": "The overlays are measured, not guaranteed. Three things can shift real zones away from them, and none of them is visible in an SRT file. Each check covers one platform at a time, and every suggested move is a suggestion to verify once: preview the fixed video on your own phone before you publish. The method tells you where the interface was, on the devices measured, on the date above; a ten-second look at your phone closes the gap. How other tools answer the same questions, and what sets a file-reading check apart, is compared on the [safe zone checker comparison](/safe-zone-checkers-compared/) page.",
       "items": [
         {
           "title": "Timing",
