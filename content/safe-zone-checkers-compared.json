@@ -1,0 +1,110 @@
+{
+  "title": "Safe Zone Checker Comparison: How Checkers Differ",
+  "description": "Compare subtitle safe area checkers by what they actually check: platform UI zones, pixel moves, SRT support and exports. Only verifiable, sourced facts.",
+  "h1": "Safe Zone Checker Comparison: How the Checkers Differ",
+  "heroText": "Safe zone checkers differ in four things: whether they read your subtitle file, which platform interface zones they draw, whether they calculate a pixel move for each covered cue, and what they export. This page compares what tools actually check — including this site's own [subtitle safe area checker](/), which reads your SRT and lists every cue that enters a covered zone — so you can pick between a manual overlay tool and an SRT-reading checker in one look. The measured zones behind this checker are documented in the [safe zone checker methodology guide](/guides/safe-zone-checker-methodology/).",
+  "ctas": [
+    {
+      "label": "Check your SRT now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-varies",
+      "title": "What varies between safe zone checkers",
+      "body": "Every checker draws a frame and overlays some picture of the platform's interface. What separates them is what happens around that picture. Four questions cover the differences that matter, and answering them for any tool takes less time than reading its landing page.",
+      "items": [
+        {
+          "title": "Does it read the subtitle file?",
+          "body": "Some checkers accept an SRT and check every cue in the video automatically. Others show a static frame and expect you to judge the caption position with your eyes, one frame at a time. This is the biggest fork in the category: a file-reading check covers the whole video; a manual check covers only the frames you look at."
+        },
+        {
+          "title": "What zones does it draw?",
+          "body": "The useful zones are named areas of the live app — the top bar, the side action column, the caption or reply area — drawn at measured pixel positions on the frame. A generic shaded border tells you far less, because it does not correspond to any interface element you will actually see."
+        },
+        {
+          "title": "Does it measure a pixel move?",
+          "body": "Flagging a cue as covered is half the fix. The other half is a number: how many pixels up the box must move to clear every zone it touches. Tools that only show an overlay leave you to eyeball that number yourself."
+        },
+        {
+          "title": "What does it export?",
+          "body": "The common exports are an overlay PNG you can drop into your editing software as a reference layer, and — where the tool reads SRT — positioning tags added to the subtitle file itself so a compatible player renders the corrected position."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "title": "Comparison table: what each tool actually checks",
+      "body": "This tool's entries are documented on this site and in the [methodology guide](/guides/safe-zone-checker-methodology/), and follow the facts there. Competitor entries are context, not benchmarks: they reflect only third-party published observations, with the source and the date of the observation preserved. The scope of each observation varies — different pages were written at different times and may not describe the current versions of those tools.",
+      "items": [
+        {
+          "title": "Subtitle Safe Area Checker (this tool)",
+          "body": "Reads the uploaded SRT and checks every cue automatically. Draws named, measured interface zones for TikTok, Reels, Shorts and Story on a 1080 x 1920 frame. Calculates a whole-pixel move for each covered cue. Exports an overlay PNG and a corrected SRT with positioning tags. Runs in the browser on mobile. Documented on this site, zones last confirmed 2026-12-21."
+        },
+        {
+          "title": "CheckSafeZones — observed context",
+          "body": "Third-party published observations describe a manual workflow: the user frames the caption position by hand on a frame, and the tool does not read the subtitle file. Observation date of the source is unknown to this site, so treat this as a description of that published description, not of the tool today."
+        },
+        {
+          "title": "Skaler — observed context",
+          "body": "Third-party published observations describe an overlay-layer approach: the user downloads a transparent safe-zone layer and aligns it over their own footage in an editor, judging each caption by eye. As above, this reflects the published observation, whose scope and date vary, not a current product audit."
+        }
+      ]
+    },
+    {
+      "id": "srt-only",
+      "title": "The SRT-only limitation, stated plainly",
+      "body": "This checker reads SubRip (.srt) files only. WebVTT (.vtt) and ASS (.ass) files must be converted to SRT first, and a plain conversion drops the positioning information those formats can carry, which the SRT format does not hold anyway. Tools differ in accepted formats, and a tool that ingests WebVTT natively saves you a conversion step — that is a genuine place where the alternative wins. Since most editing software exports SRT for short-form delivery, the limit costs most creators nothing; if your pipeline is VTT-native, check what each tool accepts before you commit to one."
+    },
+    {
+      "id": "export-caveats",
+      "title": "ASS positioning tag export: what the corrected SRT can and cannot do",
+      "body": "The corrected-SRT export writes ASS-style positioning tags embedded in the SRT file, so a player that understands those tags renders the cue at the shifted position. Compatibility depends on your editing software: some players and editors honor the tags, some strip them, and a plain SRT parser ignores them entirely. Treat the export as a convenience, not a guarantee, and verify the result in your own software before publishing.",
+      "items": [
+        {
+          "title": "Preview versus real platform",
+          "body": "A checker's preview — including this one — is a model of the platform's interface, not the upload itself. App versions, device sizes and player styles can shift the real zones. Treat every result as an aid and check the official platform requirements for your target platform before you publish. What the model assumes, and when its zones were last measured, is in the [methodology guide](/guides/safe-zone-checker-methodology/)."
+        }
+      ]
+    },
+    {
+      "id": "when-to-use-each",
+      "title": "When to use each kind of checker",
+      "body": "The two workflows suit different jobs, and neither is the right answer to everything. This page deliberately makes no claim about which competitor tool is better overall — the honest comparison is between workflows, not verdicts about products.",
+      "items": [
+        {
+          "title": "Manual frame-by-frame overlay tools",
+          "body": "Best for quick, single-frame eyeballing: one thumbnail, one screenshot, one ad creative, or a position you just want a rough confirmation of. You control what gets looked at, and there is no file to prepare. The cost is coverage — anything you do not look at is unchecked."
+        },
+        {
+          "title": "An SRT-reading checker",
+          "body": "Best for a full-video pre-publish check: when the edit is done, the SRT is exported, and you need to know whether any of the hundreds of cues in a video enters a covered zone. You get a complete list, each entry with its timecode and a pixel move, in one pass. That is the job the [checker on the home page](/) is built for."
+        },
+        {
+          "title": "Using both",
+          "body": "They are not exclusive. A common pattern: run the full SRT check before export, then spot-check one or two frames in an overlay tool after the final render, in case the render moved the text. The full check catches the position errors; the spot-check catches render-level surprises."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a safe zone checker actually check?",
+      "answer": "It compares where your subtitles sit against the areas the platform's own interface covers — buttons, bars, captions — and reports any subtitle that overlaps. What varies between checkers is whether they read the subtitle file, which zones they draw, whether they compute a pixel move, and what they export; the comparison table above covers each."
+    },
+    {
+      "question": "Why does this checker accept SRT only?",
+      "answer": "Because SRT is the format short-form editing software most commonly exports, and the checker's job is to read timing and text and calculate positions itself rather than to parse the positioning systems of other formats. WebVTT and ASS must be converted to SRT first; a native-VTT tool would save that step, and that difference is worth weighing if your pipeline is VTT-based."
+    },
+    {
+      "question": "Does the checker's preview match the real platform upload?",
+      "answer": "Not exactly, and no checker's does. The preview is a model of measured interface positions on a 1080 x 1920 frame; app updates and device differences can move the real zones. Use the results as an aid, confirm the export renders in your own software, and check the platform's official requirements before publishing."
+    },
+    {
+      "question": "How current are the zones used in the comparison?",
+      "answer": "This tool's zones were last confirmed on 2026-12-21, and the method for re-checking them after an app redesign is published in the methodology guide. Competitor rows in the table are published observations of unknown current scope, which is why they are labeled as context rather than as current audits."
+    }
+  ]
+}

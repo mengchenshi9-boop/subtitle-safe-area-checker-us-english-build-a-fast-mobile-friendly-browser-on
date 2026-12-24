@@ -232,6 +232,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-23",
       "canonical": "/about/"
+    },
+    {
+      "path": "/safe-zone-checkers-compared/",
+      "contentKey": "safe-zone-checkers-compared",
+      "role": "compare",
+      "title": "Safe Zone Checker Comparison: How Checkers Differ",
+      "description": "Compare subtitle safe area checkers by what they actually check: platform UI zones, pixel moves, SRT support and exports. Only verifiable, sourced facts.",
+      "index": true,
+      "navLabel": "Checkers compared",
+      "lastModified": "2026-12-24",
+      "canonical": "/safe-zone-checkers-compared/"
     }
   ],
   "nav": [
@@ -246,6 +257,10 @@
     {
       "label": "Methodology",
       "href": "/guides/safe-zone-checker-methodology/"
+    },
+    {
+      "label": "Checkers compared",
+      "href": "/safe-zone-checkers-compared/"
     },
     {
       "label": "About",
