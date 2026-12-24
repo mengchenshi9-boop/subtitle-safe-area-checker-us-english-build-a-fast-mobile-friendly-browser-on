@@ -35,18 +35,18 @@
         },
         {
           "title": "Fixes",
-          "body": "Every flagged cue names a direction and a distance, such as move up 50 px, and a rewritten SRT applies them."
+          "body": "Every flagged cue names a direction and a distance, such as move up 50 px; the export adds ASS-style positioning tags to the SRT, or you can move the caption by hand."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What to know before you rely on it",
-      "body": "The checker tests caption position, not timing or wording. It reads SubRip files only, so convert WebVTT or ASS to SRT first, and it assumes the captions are rendered as one box of the size you set: a player that styles captions differently will place them differently. Zones follow the app layouts measured at the last update, and apps change their interfaces, so re-check a pinned or live video after an app update.",
+      "body": "The checker tests caption position, not timing or wording. It reads SubRip files only, so convert WebVTT or ASS to SRT first, and it assumes the captions are rendered as one box of the size you set: a player that styles captions differently will place them differently. Zones follow the app layouts measured at the last update, and apps change their interfaces, so re-check a pinned or live video after an app update. The shaded safe-zone diagram is an estimate of where each app's interface sits, not a real frame of your uploaded video.",
       "items": [
         {
           "title": "Moves are suggestions",
-          "body": "The listed pixel moves are computed from the zones. Apply them with the fixed SRT export, then watch the result once."
+          "body": "The listed pixel moves are computed from the zones. The export writes ASS-style positioning tags embedded in this SRT export; compatibility depends on your editor/player; some may ignore or display them. Preview the actual rendered result and use the pixel suggestions manually if unsupported."
         },
         {
           "title": "One platform per check",
@@ -148,7 +148,7 @@
     {
       "id": "export-fixed-srt",
       "title": "Write the fixes back to SRT: the export steps",
-      "body": "The checker exports a corrected copy of your file. Every covered cue keeps its number and timing and gains a SubRip position tag that pins it to the suggested spot; cues that were clear are written unchanged.",
+      "body": "The checker exports a corrected copy of your file. Every covered cue keeps its number and timing and gains ASS-style positioning tags embedded in this SRT export; cues that were clear are written unchanged.",
       "steps": [
         {
           "title": "Step 1: run a check",
@@ -160,11 +160,11 @@
         },
         {
           "title": "Step 3: read the tags",
-          "body": "A covered cue starts with a tag such as the one below: the point its caption box is pinned to, in pixels on the 1080 x 1920 frame."
+          "body": "A covered cue starts with ASS-style positioning tags embedded in this SRT export, such as the one below: an alignment tag and a position in pixels on the 1080 x 1920 frame."
         },
         {
           "title": "Step 4: use the file",
-          "body": "Load it in a player or editor that honours SubRip position tags (VLC, mpv, FFmpeg's subtitles filter), burn it in or ship it as a sidecar, then watch the video once in the app."
+          "body": "The tags are ASS-style positioning tags embedded in this SRT export; compatibility depends on your editor/player; some may ignore or display them. Preview the actual rendered result and use the pixel suggestions manually if unsupported, then watch the video once in the app. See the [ASS tags reference](https://aegisub.org/docs/latest/ass_tags/)."
         }
       ],
       "code": "{\\an8}{\\pos(540,1150)}How to pack a tent in five minutes"

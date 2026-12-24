@@ -209,7 +209,7 @@ export default {
     // The site's own /api routes (sign-in, payments, contact, events) answer
     // as JSON and never reach the static asset store.
     if (env.DB) await ensureSchema(env);
-    const api = await handleApi(request, env);
+    const api = new URL(request.url).pathname.startsWith("/api/") ? await handleApi(request, env) : null;
     if (api) {
       api.headers.set("X-Content-Type-Options", "nosniff");
       return api;
