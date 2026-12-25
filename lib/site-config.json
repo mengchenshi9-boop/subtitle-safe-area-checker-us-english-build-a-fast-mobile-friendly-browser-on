@@ -243,6 +243,17 @@
       "navLabel": "Checkers compared",
       "lastModified": "2026-12-24",
       "canonical": "/safe-zone-checkers-compared/"
+    },
+    {
+      "path": "/updates/",
+      "contentKey": "updates",
+      "role": "guide",
+      "title": "Safe Zone Update: When TikTok, Reels and Shorts Change Margins",
+      "description": "How often TikTok, Reels and Shorts revise their caption safe zones, what an update means for subtitles you already checked, and how to re-check your SRT.",
+      "index": true,
+      "navLabel": "Updates",
+      "lastModified": "2026-12-25",
+      "canonical": "/updates/"
     }
   ],
   "nav": [
@@ -261,6 +272,10 @@
     {
       "label": "Checkers compared",
       "href": "/safe-zone-checkers-compared/"
+    },
+    {
+      "label": "Updates",
+      "href": "/updates/"
     },
     {
       "label": "About",

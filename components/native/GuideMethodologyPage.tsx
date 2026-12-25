@@ -9,7 +9,7 @@ export default function GuideMethodologyPage(props: NativeRouteProps) {
       {...props}
       faqTitle="Methodology questions"
       figures={{ "how-zones-were-derived": <><ZoneFrames /><ZoneTable /></> }}
-      closing={<><Link className="ss-button ss-button-primary" href="/">Check your SRT</Link><Link className="ss-button ss-button-secondary" href="/safe-zone-checkers-compared/">Compare the checkers</Link></>}
+      closing={<><Link className="ss-button ss-button-primary" href="/">Check your SRT</Link><Link className="ss-button ss-button-secondary" href="/safe-zone-checkers-compared/">Compare the checkers</Link><Link className="ss-button ss-button-secondary" href="/updates/">Safe zone updates</Link></>}
     />
   );
 }

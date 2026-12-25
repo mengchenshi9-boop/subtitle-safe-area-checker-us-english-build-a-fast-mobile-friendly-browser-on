@@ -84,7 +84,7 @@
         },
         {
           "title": "Using both",
-          "body": "They are not exclusive. A common pattern: run the full SRT check before export, then spot-check one or two frames in an overlay tool after the final render, in case the render moved the text. The full check catches the position errors; the spot-check catches render-level surprises."
+          "body": "They are not exclusive. A common pattern: run the full SRT check before export, then spot-check one or two frames in an overlay tool after the final render, in case the render moved the text. The full check catches the position errors; the spot-check catches render-level surprises. When a platform changes its layout, the [safe zone updates](/updates/) page logs what changed and how to re-check subtitles you already validated."
         }
       ]
     }
