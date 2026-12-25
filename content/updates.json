@@ -1,0 +1,110 @@
+{
+  "title": "Safe Zone Update: When TikTok, Reels and Shorts Change Margins",
+  "description": "How often TikTok, Reels and Shorts revise their caption safe zones, what an update means for subtitles you already checked, and how to re-check your SRT.",
+  "h1": "Safe Zone Update: What Changes and How to Re-check Your Subtitles",
+  "heroText": "A safe zone update is any change a platform makes to its published interface layout or caption guidance, and it matters because the margins the checker draws can change with it. This page is the safe zone update log for the [Subtitle Safe Area Checker](/): which platform changed what, when we last re-checked our margins against the official source, and what an update means for subtitles you already checked. If you have a file ready, the [subtitle safe area checker](/) is on the home page and takes a few seconds per file.",
+  "ctas": [
+    {
+      "label": "Re-check your SRT now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-an-update-is",
+      "title": "What a safe zone update is",
+      "body": "Every safe zone on this site is a rectangle read from a real thing: a button, a side handle, a caption bar or a reply field, measured on a 1080 x 1920 frame. When a platform revises its interface layout or its published caption guidance, those rectangles move, and the checker's margins move with them on the next re-check. An update is therefore two events: the platform changing its published source, and this site re-measuring the live app and revising the overlay to match. The first happens on the platform's schedule and is not announced in advance; the second happens here within the re-check cycle described on the [methodology page](/guides/safe-zone-checker-methodology/).",
+      "items": [
+        {
+          "title": "What triggers one",
+          "body": "An app redesign, a new UI element (a taller comment sheet, a wider action column), or a revision to the platform's own published caption placement guidance. Any of the three can shift the edge a subtitle must clear."
+        },
+        {
+          "title": "What does not trigger one",
+          "body": "Device-specific layout quirks, beta features, and A/B tests a subset of accounts see. The zones are drawn from the interface as published and observed on a reference phone, so a variation on one device is a report, not an update."
+        }
+      ]
+    },
+    {
+      "id": "update-log",
+      "title": "Safe zone update log by platform",
+      "body": "Each entry below records two dates per the source-and-date rule on the [methodology page](/guides/safe-zone-checker-methodology/): when the platform's published guidance last changed as far as our sources show, and when we last re-checked the live margins against the official source. Every entry states which source and which version of the interface it reflects. Where no change has been observed since the table was last confirmed, the entry says so plainly rather than inventing a history.",
+      "items": [
+        {
+          "title": "TikTok",
+          "body": "Source: TikTok's published creator guidance and the live app's UI, measured at the positions described in the TikTok safe zone entry of the zone table. Published guidance change: none observed since the current zone table was confirmed. Last re-check against the official source: 2026-12-21, at the zone table's current version."
+        },
+        {
+          "title": "Instagram Reels",
+          "body": "Source: Instagram's published Reels guidance and the live app's UI, measured for the Reels safe zone entry of the zone table. Published guidance change: none observed since the current zone table was confirmed. Last re-check against the official source: 2026-12-21, at the zone table's current version."
+        },
+        {
+          "title": "YouTube Shorts",
+          "body": "Source: YouTube's published Shorts guidance and the live app's UI, measured for the Shorts safe zone entry of the zone table. Published guidance change: none observed since the current zone table was confirmed. Last re-check against the official source: 2026-12-21, at the zone table's current version."
+        }
+      ]
+    },
+    {
+      "id": "what-it-means-for-old-checks",
+      "title": "What an update means for subtitles you already checked",
+      "body": "An old pass reflects the margins that were current when you ran the check, not the margins of today. If an update lands between your check and your publish date, the pass is stale: a cue that cleared the old zones could fall inside the new ones. That does not mean every old check needs re-running. Work down this list in order.",
+      "items": [
+        {
+          "title": "Re-run first: anything not yet posted",
+          "body": "A video still sitting in your editor or drafts is the one an update can actually hurt. Re-check it before publishing; a posted video is already fixed in place."
+        },
+        {
+          "title": "Re-run next: your most recent projects",
+          "body": "The projects closest to your publish pipeline matter most. Older, already-posted videos do not move, and re-checking them tells you nothing you can act on."
+        },
+        {
+          "title": "Ignore: checks made after the latest re-check date",
+          "body": "If you ran the checker after the date on the newest log entry above, your result already reflects the current margins. There is nothing stale about it."
+        }
+      ]
+    },
+    {
+      "id": "how-to-recheck",
+      "title": "How to re-run your SRT after an update",
+      "body": "The checker does not store your files — everything runs in your browser, and your file stays on your device — so re-running means importing the same file again. These steps are verified on the live home page checker, in order:",
+      "items": [
+        {
+          "title": "Step 1: import the same SRT",
+          "body": "Open the home page checker and import the identical SRT you checked before. Re-using the same file is the point: you are comparing like with like, and any difference in the result comes from the margins, not from your input."
+        },
+        {
+          "title": "Step 2: select the platform",
+          "body": "Pick the platform whose entry in the log above changed, or the one you are about to post to. The overlay redraws with the current zones."
+        },
+        {
+          "title": "Step 3: read the new out-of-bounds list",
+          "body": "The checker lists every cue that overlaps a zone, with its timecode and text. Compare this list with the one from your earlier check. Cues that appear now but did not before are the ones the update caught."
+        },
+        {
+          "title": "Step 4: apply the pixel-move values",
+          "body": "Each flagged cue carries a whole-pixel move, such as \"move up 50 px\", to apply in your editor or to write into a corrected file. A worked example of reading a full result is on the home page: import a two-line 36 px caption at the bottom position and the list shows its timecode, the zone it entered, and the exact upward move that clears it."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What an update check cannot tell you",
+      "body": "The margins on this site fall into two kinds, and the [methodology page](/guides/safe-zone-checker-methodology/) keeps them separate: the margins taken from a platform's own published guidance are official, and the margins measured from the live app's interface where guidance is silent are estimates drawn at measured positions. Every suggested pixel move is a suggestion to verify once against the platform's own current specs before you publish. And platform UI varies per device: the zones describe the interface as published and observed on a reference phone, so they are context for your decision, not a binding standard. If the real interface on your phone covers an area the overlay shows as clear, a ten-second preview on your own device closes that gap, and a report via the [contact page](/contact/) gets the overlay corrected. How this re-check discipline compares with other tools' approach to changing margins is on the [safe zone checker comparison](/safe-zone-checkers-compared/) page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How will I know an update has happened without checking this page?",
+      "answer": "The date on the newest log entry above is the same date the checker's overlay reflects, so a result run after that date is never stale. Before publishing anything still in drafts, glance at the log once; if the entry is newer than your last check, re-run the file."
+    },
+    {
+      "question": "Do I need to re-check videos I already posted?",
+      "answer": "No. A posted video is fixed; an update changes only where future subtitles need to sit. Spend the re-check on projects you have not yet published."
+    },
+    {
+      "question": "Does an update change how the checker works?",
+      "answer": "No. Only the margin numbers change. The check itself — the 1080 x 1920 frame, the caption box preset, the per-pixel overlap test — is unchanged, and its full method stays on the methodology page."
+    }
+  ]
+}

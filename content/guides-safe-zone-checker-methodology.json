@@ -91,7 +91,7 @@
         },
         {
           "title": "Report a mismatch",
-          "body": "If the real interface on your device covers an area the overlay shows as clear, tell us via the [contact](/contact/) page. Include the platform, the device you saw it on, and where the real interface differed, for example the caption sitting higher than the overlay's zone on a given phone. Each report is checked against the live app with the steps above, and when it holds up the overlay is corrected and the date on this page changes, so every user benefits from one report."
+          "body": "If the real interface on your device covers an area the overlay shows as clear, tell us via the [contact](/contact/) page. Include the platform, the device you saw it on, and where the real interface differed, for example the caption sitting higher than the overlay's zone on a given phone. Each report is checked against the live app with the steps above, and when it holds up the overlay is corrected and the date on this page changes, so every user benefits from one report. When an app ships a layout change, the [safe zone updates](/updates/) page logs what changed and how to re-check subtitles you already validated."
         }
       ]
     },
