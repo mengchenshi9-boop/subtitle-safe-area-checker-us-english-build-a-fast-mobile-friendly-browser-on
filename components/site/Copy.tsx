@@ -23,13 +23,13 @@ export function ClosingToTool({ label }: { label: string }) {
   return <Link className="ss-button ss-button-primary" href="#checker">{label}</Link>;
 }
 
-export function PageFaq({ content, title = "Questions" }: { content: { faq?: { question: string; answer: string }[] }; title?: string }) {
+export function PageFaq({ content, title = "Questions", id = "faq" }: { id?: string; content: { faq?: { question: string; answer: string }[] }; title?: string }) {
   const items = content.faq ?? [];
   if (!items.length) return null;
   return (
-    <section className="ss-section ss-lines" aria-labelledby="faq-title" id="faq">
+    <section className="ss-section ss-lines" aria-labelledby={`${id}-title`} id={id}>
       <div className="ss-container">
-        <div className="ss-head"><h2 id="faq-title">{title}</h2></div>
+        <div className="ss-head"><h2 id={`${id}-title`}>{title}</h2></div>
         <div className="ss-faq">
           {items.map((f, i) => (
             <details key={i} className="ss-faq-item">

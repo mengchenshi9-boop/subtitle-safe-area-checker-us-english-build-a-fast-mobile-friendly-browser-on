@@ -132,7 +132,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             {s.items?.length ? <ul className="ss-points">{s.items.map((it, k) => <li key={k}><strong>{it.title}</strong>{it.body ? <> — {inline(it.body)}</> : null}</li>)}</ul> : null}
           </Section>
         ))}
-        <PageFaq content={content} title={t.pricingFaqTitle} />
+        <PageFaq id="plan-questions" content={content} title={t.pricingFaqTitle} />
         {tail.map((s) => (
           <Section key={s.id} id={s.id} title={s.title}>
             <Copy text={s.body} />

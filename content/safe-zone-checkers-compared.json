@@ -2,7 +2,7 @@
   "title": "Safe Zone Checker Comparison: How Checkers Differ",
   "description": "Compare subtitle safe area checkers by what they actually check: platform UI zones, pixel moves, SRT support and exports. Only verifiable, sourced facts.",
   "h1": "Safe Zone Checker Comparison: How the Checkers Differ",
-  "heroText": "Safe zone checkers differ in four things: whether they read your subtitle file, which platform interface zones they draw, whether they calculate a pixel move for each covered cue, and what they export. This page compares what tools actually check — including this site's own [subtitle safe area checker](/), which reads your SRT and lists every cue that enters a covered zone — so you can pick between a manual overlay tool and an SRT-reading checker in one look. The measured zones behind this checker are documented in the [safe zone checker methodology guide](/guides/safe-zone-checker-methodology/).",
+  "heroText": "Have an SRT subtitle file? Use the [subtitle safe area checker](/). It reads only the SRT, never the finished video frames. Based on the platform, caption position and font size you choose, it estimates whether the interface will cover each cue and lists the cue’s time and suggested move in pixels.\n\nHave the finished video? Pause at each caption and manually compare it with the same estimated zones in the [safe zone checker methodology guide](/guides/safe-zone-checker-methodology/).",
   "ctas": [
     {
       "label": "Check your SRT now",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Does it read the subtitle file?",
-          "body": "Some checkers accept an SRT and check every cue in the video automatically. Others show a static frame and expect you to judge the caption position with your eyes, one frame at a time. This is the biggest fork in the category: a file-reading check covers the whole video; a manual check covers only the frames you look at."
+          "body": "With an SRT file, the home checker can estimate overlap for every cue using your platform, caption position and font size. It lists each cue’s time and suggested pixel move without inspecting video frames. With a finished video, compare the rendered captions manually against the same estimated zones. Only the frames you inspect are checked."
         },
         {
           "title": "What zones does it draw?",
@@ -41,7 +41,7 @@
       "items": [
         {
           "title": "Subtitle Safe Area Checker (this tool)",
-          "body": "Reads the uploaded SRT and checks every cue automatically. Draws named, measured interface zones for TikTok, Reels, Shorts and Story on a 1080 x 1920 frame. Calculates a whole-pixel move for each covered cue. Exports an overlay PNG and a corrected SRT with positioning tags. Runs in the browser on mobile. Documented on this site, zones last confirmed 2026-12-21."
+          "body": "Reads only the SRT and estimates overlap for each cue, without inspecting the video. Draws named, measured interface zones for TikTok, Reels, Shorts and Story on a 1080 x 1920 frame. Calculates a whole-pixel move for each covered cue. Exports an overlay PNG and a corrected SRT with positioning tags. Runs in the browser on mobile. Documented on this site, zones last confirmed 2026-12-21."
         },
         {
           "title": "CheckSafeZones — observed context",
@@ -72,19 +72,19 @@
     {
       "id": "when-to-use-each",
       "title": "When to use each kind of checker",
-      "body": "The two workflows suit different jobs, and neither is the right answer to everything. This page deliberately makes no claim about which competitor tool is better overall — the honest comparison is between workflows, not verdicts about products.",
+      "body": "If you have the subtitle file, use the [home checker](/) to estimate overlap for each SRT cue. If you have the finished video, pause at each caption and check its position manually against the same estimated zones. If you have both, use the cue times to find the frames to review.",
       "items": [
         {
           "title": "Manual frame-by-frame overlay tools",
-          "body": "Best for quick, single-frame eyeballing: one thumbnail, one screenshot, one ad creative, or a position you just want a rough confirmation of. You control what gets looked at, and there is no file to prepare. The cost is coverage — anything you do not look at is unchecked."
+          "body": "Use a manual overlay to check the finished video against the estimated zones, or to inspect a single image: one thumbnail, one screenshot, one ad creative, or a position you just want a rough confirmation of. You control what gets looked at, and there is no file to prepare. The cost is coverage — anything you do not look at is unchecked."
         },
         {
           "title": "An SRT-reading checker",
-          "body": "Best for a full-video pre-publish check: when the edit is done, the SRT is exported, and you need to know whether any of the hundreds of cues in a video enters a covered zone. You get a complete list, each entry with its timecode and a pixel move, in one pass. That is the job the [checker on the home page](/) is built for."
+          "body": "Use the [subtitle safe area checker](/) with an exported SRT. It estimates overlap from the platform, position and font size you choose and lists cue times and suggested pixel moves. It does not inspect video frames."
         },
         {
           "title": "Using both",
-          "body": "They are not exclusive. A common pattern: run the full SRT check before export, then spot-check one or two frames in an overlay tool after the final render, in case the render moved the text. The full check catches the position errors; the spot-check catches render-level surprises. When a platform changes its layout, the [safe zone updates](/updates/) page logs what changed and how to re-check subtitles you already validated."
+          "body": "Run the SRT check before export, then compare the rendered captions manually with the same estimated zones in case the render moved the text. When a platform changes its layout, the [safe zone updates](/updates/) page logs what changed and how to re-check subtitles you already validated."
         }
       ]
     }
