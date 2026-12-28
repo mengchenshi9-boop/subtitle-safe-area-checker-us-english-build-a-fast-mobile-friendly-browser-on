@@ -2,7 +2,7 @@
   "title": "Safe Zone Update: When TikTok, Reels and Shorts Change Margins",
   "description": "How often TikTok, Reels and Shorts revise their caption safe zones, what an update means for subtitles you already checked, and how to re-check your SRT.",
   "h1": "Safe Zone Update: What Changes and How to Re-check Your Subtitles",
-  "heroText": "A safe zone update is any change a platform makes to its published interface layout or caption guidance, and it matters because the margins the checker draws can change with it. This page is the safe zone update log for the [Subtitle Safe Area Checker](/): which platform changed what, when we last re-checked our margins against the official source, and what an update means for subtitles you already checked. If you have a file ready, the [subtitle safe area checker](/) is on the home page and takes a few seconds per file.",
+  "heroText": "After a safe zone update, recheck the original SRT in the [Subtitle Safe Area Checker](/) with the same platform, caption position and font size before moving any text. In this TikTok example, both caption boxes overlap the sound disc by 32 pixels on the right.",
   "ctas": [
     {
       "label": "Re-check your SRT now",
@@ -11,6 +11,88 @@
     }
   ],
   "sections": [
+    {
+      "id": "what-it-means-for-old-checks",
+      "title": "Recheck an older video before moving its captions",
+      "body": "Suppose you’re bringing back a coffee tutorial and still have its subtitle file. The first instruction takes one line. The last takes two. Should you raise both captions to make room for TikTok’s controls? Start by finding which edge is at risk. Raising the text could put it right over the pour without solving the problem on the right.",
+      "items": [
+        {
+          "title": "Pick the right cut",
+          "body": "Take the subtitle file from the project you’re about to repost. Check the opening words and the time of the final instruction against the edit. If you trimmed a long introduction, a perfectly accurate list of warnings for the old cut will send you to the wrong moments in the new one."
+        },
+        {
+          "title": "Keep a baseline",
+          "body": "Set aside an untouched copy before changing a line break or moving a caption. Look for the project settings and any report you saved with that export. If you only have time for one check, choose the draft you can still edit rather than a published version you have no plans to reuse."
+        }
+      ]
+    },
+    {
+      "id": "original-srt",
+      "title": "One TikTok clip: the original SRT and settings",
+      "body": "Here’s the complete subtitle file for our example. The project notes for this exercise specify TikTok, Bottom and 36 px on a 1080 × 1920 portrait frame. Those are the inputs for both cues. The SRT supplies timing, words and explicit line breaks. Nothing in this file tells us which app the clip is for, where to place the text or how large to make it.",
+      "items": []
+    },
+    {
+      "id": "flagged-cues",
+      "title": "What the checker flagged at the start and later on",
+      "body": "The [checker](/) reports 2 covered of 2 cues. Covered means that the estimated caption box overlaps a marked part of the interface. It doesn’t mean two sentences would be unreadable. The [safe zone methodology](/guides/safe-zone-checker-methodology/) explains how the overlay is measured. Here, all distances are pixels on the reference frame, measured rightward and downward from its top left.",
+      "items": [
+        {
+          "title": "00:00:01,200 to 00:00:03,800 · Wet the filter first.",
+          "body": "At 1.2 seconds, the one-line box is 47 px high: 1.3 × 36 gives 46.8, rounded to the nearest whole pixel. Bottom puts its lower edge at y = 1600, so the top is at 1553. The TikTok sound disc zone spans y = 1480 to 1680. Even this short instruction sits entirely within that vertical range."
+        },
+        {
+          "title": "00:00:24,500 to 00:00:28,000 · Pour in small circles.",
+          "body": "The second instruction includes “Stop at 250 grams.” on its own line. The checker multiplies before rounding: 1.3 × 36 × 2 gives 93.6, or 94 px. The box reaches up to y = 1506 but still ends at 1600. It overlaps the same Sound Disc zone. Neither box reaches the caption bar, which starts lower down at y = 1640."
+        },
+        {
+          "title": "Why both rows say “move left 32 px”",
+          "body": "The checker centers an 864 px box, leaving (1080 − 864) ÷ 2 = 108 px on either side. Its right edge lands at x = 972. The sound disc starts at x = 940. Moving left by 972 − 940 = 32 px brings those edges together. Touching without sharing any area counts as clear. Moving up instead would take 120 px just to reach the top of the disc."
+        }
+      ]
+    },
+    {
+      "id": "compare-records",
+      "title": "What changed, and what the records can’t tell you",
+      "body": "Between the first instruction and the last, the caption grows by 47 px at the top. Its right edge stays put. That’s a change within the subtitle file, not evidence of a TikTok redesign. Both timestamps were checked against the same set of rectangles.",
+      "items": [
+        {
+          "title": "Try a different line break",
+          "body": "In the editable example, replace the newline before “Stop” with a space. The last box drops to 47 px high. The warning remains because the model uses a fixed width rather than measuring the letters. Your editor might wrap that sentence back onto two lines. Shortening the text alone won’t tell you whether the last word clears the icon."
+        },
+        {
+          "title": "Compare the rows, not just the total",
+          "body": "If you have an earlier report, match each time range and caption text first. Then compare the named control, direction and distance. Two reports can flag the same number of cues yet point to different parts of the frame. A new warning identifies a place to review. Establishing why it appeared also takes a record of the old inputs and zone measurements."
+        },
+        {
+          "title": "When the earlier report is missing",
+          "body": "Here we have only the original inputs and today’s result. We can’t say whether either cue used to pass or when a margin moved. A date in the update log records a review of the zones. It doesn’t identify the settings of an old project or show how its captions appeared on a particular viewer’s phone."
+        }
+      ]
+    },
+    {
+      "id": "how-to-recheck",
+      "title": "Run the same check on your subtitles",
+      "body": "To reproduce this result, restore the sample above and save both numbered blocks as a plain UTF-8 text file named coffee.srt. Keep the blank line between them. Open the [Subtitle Safe Area Checker](/), choose that file and confirm TikTok, Bottom and 36 px. Match the two time ranges, the zone name and the direction of each move before switching to your own file.",
+      "items": [
+        {
+          "title": "Recover your settings",
+          "body": "Use the platform you originally checked, the same position preset and the font size recorded for that export. If one is missing, label the run as a trial. Don’t substitute the checker’s default and call it a comparison. For a different destination, run a separate check and save its report under that platform’s name."
+        },
+        {
+          "title": "Account for every cue",
+          "body": "If the file won’t load, check that it’s a SubRip text export rather than a video or a renamed document. Each time range needs an arrow like the one in the sample and text underneath. Compare the number of cues read with the number in your editor. A missing block is unverified, even if the rest return no warnings."
+        },
+        {
+          "title": "Preview one change at a time",
+          "body": "For the coffee clip, try the leftward move on a duplicate caption track. On a 720 px wide export with the same framing, the equivalent horizontal shift is 32 × 720 ÷ 1080, or 21⅓ px. If your editor uses percentages or a different crop, use the overlay as a visual reference instead of typing 32 into an unrelated field."
+        },
+        {
+          "title": "Check the rendered text",
+          "body": "Play through both intervals in your editor and preview the result on the destination device. Look at the final word near the disc and the first word near the opposite edge. Check that the second line leaves the scale reading visible. The checker has no footage to inspect. Save the report with the final SRT, settings and date so the next review starts with a usable comparison."
+        }
+      ]
+    },
     {
       "id": "what-an-update-is",
       "title": "What a safe zone update is",
@@ -42,48 +124,6 @@
         {
           "title": "YouTube Shorts",
           "body": "Source: YouTube's published Shorts guidance and the live app's UI, measured for the Shorts safe zone entry of the zone table. Published guidance change: none observed since the current zone table was confirmed. Last re-check against the official source: 2026-12-21, at the zone table's current version."
-        }
-      ]
-    },
-    {
-      "id": "what-it-means-for-old-checks",
-      "title": "What an update means for subtitles you already checked",
-      "body": "An old pass reflects the margins that were current when you ran the check, not the margins of today. If an update lands between your check and your publish date, the pass is stale: a cue that cleared the old zones could fall inside the new ones. That does not mean every old check needs re-running. Work down this list in order.",
-      "items": [
-        {
-          "title": "Re-run first: anything not yet posted",
-          "body": "A video still sitting in your editor or drafts is the one an update can actually hurt. Re-check it before publishing; a posted video is already fixed in place."
-        },
-        {
-          "title": "Re-run next: your most recent projects",
-          "body": "The projects closest to your publish pipeline matter most. Older, already-posted videos do not move, and re-checking them tells you nothing you can act on."
-        },
-        {
-          "title": "Ignore: checks made after the latest re-check date",
-          "body": "If you ran the checker after the date on the newest log entry above, your result already reflects the current margins. There is nothing stale about it."
-        }
-      ]
-    },
-    {
-      "id": "how-to-recheck",
-      "title": "How to re-run your SRT after an update",
-      "body": "The checker does not store your files — everything runs in your browser, and your file stays on your device — so re-running means importing the same file again. These steps are verified on the live home page checker, in order:",
-      "items": [
-        {
-          "title": "Step 1: import the same SRT",
-          "body": "Open the home page checker and import the identical SRT you checked before. Re-using the same file is the point: you are comparing like with like, and any difference in the result comes from the margins, not from your input."
-        },
-        {
-          "title": "Step 2: select the platform",
-          "body": "Pick the platform whose entry in the log above changed, or the one you are about to post to. The overlay redraws with the current zones."
-        },
-        {
-          "title": "Step 3: read the new out-of-bounds list",
-          "body": "The checker lists every cue that overlaps a zone, with its timecode and text. Compare this list with the one from your earlier check. Cues that appear now but did not before are the ones the update caught."
-        },
-        {
-          "title": "Step 4: apply the pixel-move values",
-          "body": "Each flagged cue carries a whole-pixel move, such as \"move up 50 px\", to apply in your editor or to write into a corrected file. A worked example of reading a full result is on the home page: import a two-line 36 px caption at the bottom position and the list shows its timecode, the zone it entered, and the exact upward move that clears it."
         }
       ]
     },

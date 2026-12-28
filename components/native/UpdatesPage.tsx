@@ -1,4 +1,5 @@
 import Link from "next/link";
+import UpdateSample from "./UpdateSample";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { ArticlePage } from "@/components/site/ArticlePage";
 
@@ -9,6 +10,7 @@ export default function UpdatesPage(props: NativeRouteProps) {
       {...props}
       faqTitle="Update questions"
       actions={props.content.ctas}
+      figures={{ "original-srt": <UpdateSample /> }}
       closing={<Link className="ss-button ss-button-primary" href="/">Re-check your SRT now</Link>}
     />
   );
