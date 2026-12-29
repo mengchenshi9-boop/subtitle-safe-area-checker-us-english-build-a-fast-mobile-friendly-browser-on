@@ -127,7 +127,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
         {rest.map((s, i) => (
-          <Section key={s.id} id={s.id} title={s.title} band={i % 2 === 1}>
+          <Section key={s.id} id={s.id === "faq" ? "plan-questions-intro" : s.id} title={s.title} band={i % 2 === 1}>
             <Copy text={s.body} />
             {s.items?.length ? <ul className="ss-points">{s.items.map((it, k) => <li key={k}><strong>{it.title}</strong>{it.body ? <> — {inline(it.body)}</> : null}</li>)}</ul> : null}
           </Section>
