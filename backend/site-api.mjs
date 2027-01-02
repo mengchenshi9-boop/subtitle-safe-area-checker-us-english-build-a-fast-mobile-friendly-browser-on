@@ -1,6 +1,7 @@
 // The site's own API: sign-in, payments, contact and events.
 // Each route degrades honestly when its key or binding is missing: the
 // page then hides the control instead of failing on a press.
+import { handleSiteEvents } from "./site-events.mjs";
 
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
@@ -240,17 +241,12 @@ async function contact(request, env) {
 
 // ---------------------------------------------------------------- events
 
+// One first-party event writer (backend/site-events.mjs) serves the route
+// and every server writer: server-only names are refused from the page,
+// storage that is absent answers failure instead of a silent ok, and the
+// first-party marker comes only from the trusted deployment.
 async function events(request, env) {
-  let body;
-  try { body = await request.json(); } catch { return json({ error: "invalid_body" }, 400); }
-  const name = String(body?.name || "");
-  if (!/^[a-z_]{1,64}$/.test(name)) return json({ ok: false }, 400);
-  // Aggregate mode: no identifier is stored.
-  if (env.DB) {
-    await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)")
-      .bind(name, String(body.path || "/").slice(0, 200), JSON.stringify(body.props || {}).slice(0, 4000), Date.now()).run();
-  }
-  return json({ ok: true });
+  return handleSiteEvents(request, env);
 }
 
 const ROUTES = {
