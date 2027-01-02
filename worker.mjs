@@ -207,9 +207,14 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     // The site's own /api routes (sign-in, payments, contact, events) answer
-    // as JSON and never reach the static asset store.
-    if (env.DB) await ensureSchema(env);
-    const api = new URL(request.url).pathname.startsWith("/api/") ? await handleApi(request, env) : null;
+    // as JSON and never reach the static asset store. shipsite_events keeps
+    // the measurement contract's TEXT-id shape, so backend/site-events.mjs
+    // bootstraps it itself on the events route; ensureSchema must not run
+    // first there, or its older integer-id CREATE TABLE would win on a
+    // freshly bound database. Every other route still upgrades here.
+    const pathname = new URL(request.url).pathname;
+    if (env.DB && pathname !== "/api/_site/events") await ensureSchema(env);
+    const api = pathname.startsWith("/api/") ? await handleApi(request, env) : null;
     if (api) {
       api.headers.set("X-Content-Type-Options", "nosniff");
       return api;

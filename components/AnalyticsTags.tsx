@@ -54,10 +54,18 @@ function loadTags(tags: NonNullable<typeof siteConfig.analyticsTags>) {
   }
 }
 
-/** Renders nothing; on the production build it appends the analytics tags from siteConfig.analyticsTags. */
+// The one recorded production host (Shipsite's production record). Exact
+// match on purpose, never a wildcard: the loaders may run only here, so
+// hosted previews (shipsite-preview.dev, *-preview workers.dev), local dev
+// servers and every other origin stay synthetic even when they serve a
+// production-marked bundle.
+const PRODUCTION_HOST = "subtitle-safe-area-checker-us-english-bui.mengchenshi9.workers.dev";
+
+/** Renders nothing; only the production build on the recorded production host appends the analytics tags from siteConfig.analyticsTags. */
 export function AnalyticsTags() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    if (window.location.hostname !== PRODUCTION_HOST) return;
     if (!siteConfig.analyticsTags) return;
     loadTags(siteConfig.analyticsTags);
   }, []);
